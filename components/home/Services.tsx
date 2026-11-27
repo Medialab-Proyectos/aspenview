@@ -48,7 +48,7 @@ export default function Services() {
             <Eyebrow><T>{"Our Services"}</T></Eyebrow>
             <span className={styles.title}><T>{"Technology Expertise, Agentic by Design"}</T></span>
           </h2>
-          <p className={styles.lead}><T>{"AspenView combines specialized expertise, nearshore execution and agentic AI to help organizations build, modernize and operate faster, without compromising quality, control or accountability."}</T></p>
+          <p className={styles.lead}><T>{"AspenView combines specialized expertise, nearshore execution and agentic AI to help organizations build, modernize and operate faster without compromising quality, control or accountability."}</T></p>
         </div>
 
         <div className={styles.grid}>
@@ -83,7 +83,7 @@ export default function Services() {
                 </div>
               </div>
               <div className={styles.wideText}>
-                <p className={styles.cardText}><T>{"Retain more customers. Grow lasting relationships."}</T><br /><T>{"Scale your Customer Success capabilities with experienced nearshore professionals who help SaaS and technology companies drive product adoption, strengthen retention, and grow customer accounts."}</T></p>
+                <p className={styles.cardText}><T>{"Retain more customers. Grow lasting relationships."}</T><br /><T>{"Scale your Customer Success capabilities with experienced nearshore professionals who help SaaS and technology companies drive product adoption, strengthen retention and grow customer accounts."}</T></p>
               </div>
             </div>
           </article>

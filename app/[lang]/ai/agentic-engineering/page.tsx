@@ -19,7 +19,7 @@ export default function AgenticEngineeringPage() {
         eyebrow="Agentic Engineering"
         title={<T>{"Build Software Differently."}</T>}
         accent={<T>{"Engineered by People. Powered by Agents."}</T>}
-        text={<T>{"Move beyond AI-assisted coding to an engineering model where intelligent agents work across the development lifecycle; while your engineers govern quality, security and outcomes."}</T>}
+        text={<T>{"Move beyond AI-assisted coding to an engineering model where intelligent agents work across the development lifecycle while your engineers govern quality, security and outcomes."}</T>}
         cta="Explore Agentic engineering"
         ctaHref="#the-shift"
         video="/videos/agentic-engineering-hero.webm"

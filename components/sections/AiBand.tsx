@@ -6,7 +6,7 @@ import { T } from "@/components/i18n/T";
 
 /** Blue "AI as the delivery core" band (Figma 1272:5720). */
 export default function AiBand({
-  text = "AI is central to our innovation strategy; faster time-to-value, increased agility, and stronger outcomes through smart agents and automated workflows.",
+  text = "AI is central to our innovation strategy; faster time-to-value, increased agility and stronger outcomes through smart agents and automated workflows.",
   cta = { label: "AI Transformation", href: ROUTES.aiTransformation },
 }: {
   text?: string;

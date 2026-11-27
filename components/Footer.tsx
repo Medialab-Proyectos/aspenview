@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
         </div>
         <img alt="" src="/assets/footer/divider.svg" className={styles.divider} />
-        <p className={styles.rights}><T>{"@ 2026 AspenView Technology Partners. All rights reserved."}</T></p>
+        <p className={styles.rights}><T>{"© 2026 AspenView Technology Partners. All rights reserved."}</T></p>
       </div>
     </footer>
   );

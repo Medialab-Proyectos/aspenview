@@ -129,6 +129,7 @@
 }
 
 .heroLine {
+  display: none; /* Excel W/C 23 Nov: no dash before section tags */
   width: 44px;
   height: 3px;
   border-radius: 3px;
@@ -144,8 +145,11 @@
   letter-spacing: -0.04em;
 }
 
+/* Excel W/C 23 Nov #65: the bold line takes the brand blue used by the other service heroes */
 .heroTitle strong {
+  color: var(--aspen-color-brand-primary);
   font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .heroText {

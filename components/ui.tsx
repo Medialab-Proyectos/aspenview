@@ -28,7 +28,7 @@ export function Eyebrow({
 }) {
   return (
     <span className={`${styles.eyebrow} ${EYEBROW_TONE[tone]} ${size === "sm" ? styles.eyebrowSm : ""}`}>
-      <span className={styles.eyebrowLine} />
+      {/* Excel W/C 23 Nov: no dash before section tags */}
       <span className={styles.eyebrowText}>{children}</span>
     </span>
   );

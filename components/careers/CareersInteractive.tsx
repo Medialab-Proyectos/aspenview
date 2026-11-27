@@ -21,11 +21,10 @@ const EVP: { icon: string; title: string; items: string[] }[] = [
     items: [
       "Attractive Salary",
       "Performance Bonus",
+      "Physical Activity Allowance",
+      "Internet Connection Allowance",
       "Leave Benefits from Day One",
-      "Continuous Learning (Udemy Business Unlimited)",
-      "English Language Growth (Families Included)",
       "Home Office Setup Support",
-      "Employee Assistance Program",
     ],
   },
   {
@@ -40,8 +39,6 @@ const EVP: { icon: string; title: string; items: string[] }[] = [
       "Technology Community Engagement (Tech Meetups, Hackathons)",
       "Internal Collaboration",
       "Aspen Circle Referral Program",
-      "Continuous Learning (Udemy Business Unlimited)",
-      "English Language Growth (Families Included)",
     ],
   },
 ];
@@ -114,8 +111,8 @@ const VALUES: { title: string; img: string; crop: Crop; text: string[] }[] = [
     img: "value-trust.jpg",
     crop: { w: 792, img: { left: "17.99%", top: "-0.1%", width: "100%", height: "100%" } },
     text: [
-      "We build trust through collaboration, honesty, and consistency.",
-      "We cultivate respect by valuing diverse perspectives, treating everyone with dignity, and nurturing an environment where all voices are heard and appreciated.",
+      "We build trust through collaboration, honesty and consistency.",
+      "We cultivate respect by valuing diverse perspectives, treating everyone with dignity and nurturing an environment where all voices are heard and appreciated.",
     ],
   },
   {
@@ -123,7 +120,7 @@ const VALUES: { title: string; img: string; crop: Crop; text: string[] }[] = [
     img: "value-reliability.jpg",
     crop: { w: 800.443, inset: "-15.45% -15.23% -7.46% -7.36%", img: { left: "13.26%", top: "-1.57%", width: "100%", height: "100%" } },
     text: [
-      "We are a dependable partner. We honor our promises and support our clients, employees, and stakeholders by fostering accountability and a culture of resilience.",
+      "We are a dependable partner. We honor our promises and support our clients, employees and stakeholders by fostering accountability and a culture of resilience.",
     ],
   },
   {
@@ -131,7 +128,7 @@ const VALUES: { title: string; img: string; crop: Crop; text: string[] }[] = [
     img: "value-excellence.jpg",
     crop: { w: 858, img: { left: "26.43%", top: "9.66%", width: "90.43%", height: "90.44%" } },
     text: [
-      "We strive for excellence. We set high standards, innovate, and continuously improve to inspire confidence and create lasting, exceptional results.",
+      "We strive for excellence. We set high standards, innovate and continuously improve to inspire confidence and create lasting, exceptional results.",
     ],
   },
   {
@@ -139,7 +136,7 @@ const VALUES: { title: string; img: string; crop: Crop; text: string[] }[] = [
     img: "value-client.jpg",
     crop: { w: 792, inset: "-8.7% -8.73%", img: { left: "26.21%", top: "12.7%", width: "87.14%", height: "87.16%" } },
     text: [
-      "We place our clients at the center of everything we do. We empower employees to understand client needs, build enduring relationships, and create value that exceeds expectations.",
+      "We place our clients at the center of everything we do. We empower employees to understand client needs, build enduring relationships and create value that exceeds expectations.",
     ],
   },
 ];

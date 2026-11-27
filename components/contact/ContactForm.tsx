@@ -1,8 +1,23 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import Script from "next/script";
 import Link from "@/components/i18n/LocaleLink";
 import { ROUTES } from "@/lib/routes";
+import {
+  AGENTS,
+  APPROACHES,
+  CHALLENGES,
+  F,
+  GOALS,
+  NOT_SURE,
+  SOLUTIONS,
+  ZOHO,
+  ZOHO_FORM_ID,
+  matchOption,
+  submitToZoho,
+  type Challenge,
+} from "@/lib/zoho";
 import styles from "./Contact.module.css";
 
 import { T } from "@/components/i18n/T";
@@ -33,15 +48,17 @@ const TABS = [
     label: "Salesforce solutions",
     title: "Let's Explore a Partnership",
     intro: "Discover opportunities to collaborate and grow together.",
-    question: "What would you like your AI agent to help you achieve?",
-    /* Figma "Dropdown form 3" (2577:22818), updated 20/11 */
-    options: ["Agentforce", "Data 360", "MuleSoft", "Slack", "I’m not sure yet"],
+    question: "Which Salesforce Solution Are You Interested In?",
+    /* Figma "Dropdown form 3" (2577:22818); values must match the Zoho CRM picklist (LEADCF38) exactly */
+    options: SOLUTIONS,
     /* Figma "Dropdown country" (3067:52833), only on this tab */
     countries: ["Colombia", "Mexico", "Brazil", "Chile", "Peru", "Argentina", "Other"],
   },
 ] as const;
 
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "company" | "country" | "topic" | "consent", string>>;
+type Approach = (typeof APPROACHES)[number];
+const CHALLENGE_KEYS = Object.keys(CHALLENGES) as Challenge[];
 
 function Label({ htmlFor, children, required }: { htmlFor?: string; children: React.ReactNode; required?: boolean }) {
   return (
@@ -151,6 +168,33 @@ function Check({
   );
 }
 
+/* UI Kit RadioButton/PC (3:3906): 24px circle icon + 8px gap + body copy */
+function Radios({
+  name,
+  options,
+  value,
+  onChange,
+  labelledBy,
+}: {
+  name: string;
+  options: readonly string[];
+  value: string;
+  onChange: (v: string) => void;
+  labelledBy: string;
+}) {
+  return (
+    <div className={styles.radios} role="radiogroup" aria-labelledby={labelledBy}>
+      {options.map((o) => (
+        <label key={o} className={styles.radio}>
+          <input type="radio" name={name} value={o} checked={o === value} onChange={() => onChange(o)} />
+          <img alt="" src={`${A}/${o === value ? "radio-on" : "radio-off"}.svg`} width={24} height={24} />
+          <span><T>{o}</T></span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export default function ContactForm() {
   const tr = useT();
   const uid = useId();
@@ -161,8 +205,30 @@ export default function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  /* Salesforce solutions tab: follow-up questions shown depending on the answers (Zoho LEADCF39..43) */
+  const [approach, setApproach] = useState<Approach>("Specific Agent");
+  const [agent, setAgent] = useState("");
+  const [challenge, setChallenge] = useState<Challenge | "">("");
+  const [useCase, setUseCase] = useState("");
+  const [goal, setGoal] = useState("");
+  const zohoForm = useRef<HTMLFormElement>(null);
+  const zohoFrame = useRef<HTMLIFrameElement>(null);
   const t = TABS[tab];
   const countries = "countries" in t ? t.countries : null;
+  const isSf = t.key === "partner";
+  const showApproach = isSf && topic === "Agentforce";
+  const showAgent = showApproach && approach === "Specific Agent";
+  const showAgentOther = showAgent && agent === "Other";
+  const showChallenge = showApproach && approach === "Business Challenge";
+  const showGoal = isSf && topic === NOT_SURE;
+
+  const resetSf = () => {
+    setApproach("Specific Agent");
+    setAgent("");
+    setChallenge("");
+    setUseCase("");
+    setGoal("");
+  };
 
   /* C-09: the Salesforce tab adds the Country field. The other tabs keep that space free below the card, so the
      hero (and its cover background) stays the same height when switching tabs. Company is the same label + field
@@ -182,15 +248,29 @@ export default function ContactForm() {
     return () => ro.disconnect();
   }, [countries]);
 
-  /* Deep links from CTAs elsewhere on the site: /contact?tab=partner&need=agentforce preselects the tab and option */
+  /* Deep links from CTAs elsewhere on the site prefill the form (Excel W/C 23 Nov: "depending where they come from,
+     the form is prefilled"). /contact?tab=partner&solution=agentforce&agent=sdr-agent | &challenge=grow | &need=... */
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const i = TABS.findIndex((x) => x.key === q.get("tab"));
     if (i < 0) return;
     setTab(i);
-    const need = q.get("need")?.toLowerCase();
-    const opt = need && TABS[i].options.find((o) => o.toLowerCase().startsWith(need));
-    if (opt) setTopic(opt);
+    const need = q.get("need");
+    const opt = matchOption(TABS[i].options, q.get("solution") ?? need);
+    if (TABS[i].key !== "partner") {
+      if (opt) setTopic(opt);
+      return;
+    }
+    const ag = matchOption(AGENTS, q.get("agent"));
+    const ch = matchOption(CHALLENGE_KEYS, q.get("challenge") ?? need);
+    if (ag || ch) {
+      setTopic("Agentforce");
+      setApproach(ag ? "Specific Agent" : "Business Challenge");
+      if (ag) setAgent(ag);
+      if (ch) setChallenge(ch);
+    } else if (opt) {
+      setTopic(opt);
+    }
   }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -209,6 +289,34 @@ export default function ContactForm() {
     if (Object.keys(next).length) return;
 
     setStatus("sending");
+
+    /* Salesforce solutions -> Zoho CRM lead. Only the questions visible at submit time are sent. */
+    if (isSf && zohoForm.current && zohoFrame.current) {
+      const fields: Record<string, string> = {
+        [F.firstName]: v("firstName"),
+        [F.lastName]: v("lastName"),
+        [F.email]: v("email"),
+        [F.company]: v("company"),
+        [F.country]: country,
+        [F.solution]: topic,
+        [F.description]: v("details"),
+      };
+      if (showApproach) fields[F.approach] = approach;
+      if (showAgent && agent) fields[F.agent] = agent;
+      if (showAgentOther && v("agentOther")) fields[F.agentOther] = v("agentOther");
+      if (showChallenge && challenge) fields[F.challenge] = challenge;
+      if (showChallenge && useCase) fields[F.useCase] = useCase;
+      if (showGoal && goal) fields[F.goal] = goal;
+      if (updates) fields[F.optIn] = "on";
+      try {
+        await submitToZoho(zohoForm.current, zohoFrame.current, fields);
+        setStatus("sent");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -232,18 +340,51 @@ export default function ContactForm() {
     }
   };
 
+  /* Hidden Zoho form + target iframe + Zoho web-form analytics, kept in the page as Zoho requires */
+  const zoho = (
+    <>
+      <form
+        ref={zohoForm}
+        id={ZOHO.formId}
+        name={ZOHO.formName}
+        action={ZOHO.action}
+        method="POST"
+        acceptCharset="UTF-8"
+        target="zoho-lead-frame"
+        hidden
+        aria-hidden
+      >
+        {Object.entries(ZOHO.hidden).map(([k, val]) => (
+          <input key={k} type="hidden" name={k} value={val} readOnly />
+        ))}
+        <input type="hidden" name="zc_gad" id="zc_gad" defaultValue="" />
+        <input type="text" name={ZOHO.honeypot} defaultValue="" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
+      </form>
+      <iframe ref={zohoFrame} name="zoho-lead-frame" title="Zoho" hidden tabIndex={-1} aria-hidden />
+      <Script id="zoho-wf-flags" strategy="afterInteractive">
+        {`window._wFa_ajax_will_be_replaced=false;window._wfa_fstprtcken=window._wfa_fstprtcken||{};window._wfa_fstprtcken[${ZOHO_FORM_ID}]=true;`}
+      </Script>
+      <Script id="wf_anal" src={ZOHO.analyticsSrc} strategy="afterInteractive" />
+    </>
+  );
+
   if (status === "sent") {
     return (
+      <>
+      {zoho}
       <div className={styles.card}>
         <div className={styles.sent} role="status">
           <h2 className={styles.formTitle}><T>{"Thank You!"}</T></h2>
           <p className={styles.formIntro}><T>{"We received your message and will get back to you shortly."}</T></p>
         </div>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    {zoho}
     <form className={styles.card} onSubmit={onSubmit} noValidate style={reserve ? { marginBottom: reserve } : undefined}>
       <div className={styles.cardHead}>
         <p className={styles.cardEyebrow}><T>{"How can we help you?"}</T></p>
@@ -259,6 +400,7 @@ export default function ContactForm() {
                 setTab(i);
                 setTopic("");
                 setCountry("");
+                resetSf();
                 setErrors((er) => ({ ...er, topic: undefined, country: undefined }));
               }}
             >
@@ -322,14 +464,66 @@ export default function ContactForm() {
             value={topic}
             invalid={!!errors.topic}
             onChange={(val) => {
+              if (val !== topic) resetSf();
               setTopic(val);
               setErrors((er) => ({ ...er, topic: undefined }));
             }}
           />
           {errors.topic && <p className={styles.error}><T>{errors.topic}</T></p>}
         </div>
+        {showApproach && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <p id={`${uid}-ap`} className={styles.label}><T>{"What Are You Looking For?"}</T></p>
+            <Radios
+              name={`${uid}-approach`}
+              options={APPROACHES}
+              value={approach}
+              labelledBy={`${uid}-ap`}
+              onChange={(val) => setApproach(val as Approach)}
+            />
+          </div>
+        )}
+        {showAgent && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <Label htmlFor={`${uid}-ag`}><T>{"Which Agent Are You Interested In?"}</T></Label>
+            <Select id={`${uid}-ag`} options={AGENTS} value={agent} invalid={false} onChange={setAgent} />
+          </div>
+        )}
+        {showAgentOther && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <Label htmlFor={`${uid}-ao`}><T>{"Please Specify the Agent"}</T></Label>
+            <input id={`${uid}-ao`} name="agentOther" maxLength={255} placeholder={tr("Agent name or description")} className={styles.field} />
+          </div>
+        )}
+        {showChallenge && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <Label htmlFor={`${uid}-ch`}><T>{"Which Business Challenge Are You Facing?"}</T></Label>
+            <Select
+              id={`${uid}-ch`}
+              options={CHALLENGE_KEYS}
+              value={challenge}
+              invalid={false}
+              onChange={(val) => {
+                setChallenge(val as Challenge);
+                setUseCase("");
+              }}
+            />
+          </div>
+        )}
+        {showChallenge && challenge && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <Label htmlFor={`${uid}-uc`}><T>{"What Would You Like to Achieve?"}</T></Label>
+            <Select id={`${uid}-uc`} options={CHALLENGES[challenge]} value={useCase} invalid={false} onChange={setUseCase} />
+          </div>
+        )}
+        {showGoal && (
+          <div className={`${styles.input} ${styles.reveal}`}>
+            <Label htmlFor={`${uid}-gl`}><T>{"What Would You Like to Achieve?"}</T></Label>
+            <Select id={`${uid}-gl`} options={GOALS} value={goal} invalid={false} onChange={setGoal} />
+          </div>
+        )}
         <div className={styles.input}>
-          <Label htmlFor={`${uid}-dt`}><T>{"Give us more details"}</T></Label>
+          <Label htmlFor={`${uid}-dt`}><T>{isSf ? "Tell Us a Little More" : "Give us more details"}</T></Label>
           <textarea id={`${uid}-dt`} name="details" placeholder={tr("A few words about what you need...")} className={styles.textarea} />
         </div>
         <div className={styles.checks}>
@@ -353,5 +547,6 @@ export default function ContactForm() {
         </button>
       </div>
     </form>
+    </>
   );
 }

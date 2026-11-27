@@ -25,7 +25,7 @@ export default function WhyAspenviewPage() {
       <AboutHero
         eyebrow="WHY ASPENVIEW"
         title={<T>{"Technology Resources Are Easy to Find, the Right Partner Isn’t"}</T>}
-        text={<T>{"The challenge isn't simply finding technology capability. It's finding the right expertise, at the right time, with a partner that understands what you're trying to achieve, and can deliver against it."}</T>}
+        text={<T>{"The challenge isn't simply finding technology capability; it's finding the right expertise, at the right time, with a partner that understands what you're trying to achieve and can deliver against it."}</T>}
       />
       <WhyPillars />
       <WhyLeadership />

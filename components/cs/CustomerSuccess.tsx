@@ -40,7 +40,7 @@ export function CsHero() {
             <span><T>{"Retain More Customers."}</T></span>
             <strong><T>{"Grow Lasting Relationships."}</T></strong>
           </h1>
-          <p className={styles.heroText}><T>{"Scale your Customer Success capabilities with experienced nearshore professionals who help SaaS and technology companies drive product adoption, strengthen retention, and grow customer accounts."}</T></p>
+          <p className={styles.heroText}><T>{"Scale your Customer Success capabilities with experienced nearshore professionals who help SaaS and technology companies drive product adoption, strengthen retention and grow customer accounts."}</T></p>
         </div>
         <PrimaryButton href={ROUTES.contact} arrow className={styles.heroBtn}><T>{"Talk to our team"}</T></PrimaryButton>
       </div>
@@ -60,12 +60,12 @@ const CHALLENGES = [
     subtitle: (
       <><T>{"Turn Customer Relationships Into "}</T><br /><T>{"Lasting Loyalty."}</T></>
     ),
-    body: "Limited engagement and inconsistent support can weaken adoption and increase churn. Proactive Customer Success professionals strengthen relationships, drive product adoption, and protect renewals.",
+    body: "Limited engagement and inconsistent support can weaken adoption and increase churn. Proactive Customer Success professionals strengthen relationships, drive product adoption and protect renewals.",
   },
   {
     title: "Account Growth",
     subtitle: "Unlock More Value From Every Customer.",
-    body: "Overstretched teams miss opportunities to deepen relationships and expand existing accounts. Dedicated professionals identify customer needs, demonstrate value, and support upselling and cross-selling.",
+    body: "Overstretched teams miss opportunities to deepen relationships and expand existing accounts. Dedicated professionals identify customer needs, demonstrate value and support upselling and cross-selling.",
   },
 ];
 
@@ -79,7 +79,7 @@ export function CsChallenge() {
           title={<T>{"Winning Customers Is Only the Beginning. Retaining Them Drives Growth."}</T>}
           titleWidth={850}
           text={
-            <p><T>{"For SaaS and technology companies, scaling Customer Success means overcoming three critical challenges: talent costs, customer retention, and missed growth opportunities."}</T></p>
+            <p><T>{"For SaaS and technology companies, scaling Customer Success means overcoming three critical challenges: talent costs, customer retention and missed growth opportunities."}</T></p>
           }
         />
         <div className={styles.challenge} onMouseLeave={() => setOpen(null)}>
@@ -115,17 +115,17 @@ const MODELS = [
   {
     label: "Dedicated Talent",
     title: "Dedicated Customer Success Talent",
-    text: "Extend your existing team with qualified, bilingual professionals who integrate into your organization, systems, and customer relationships.",
+    text: "Extend your existing team with qualified, bilingual professionals who integrate into your organization, systems and customer relationships.",
   },
   {
     label: "Managed Teams",
     title: "Managed Customer Success Teams",
-    text: "Strengthen your Customer Success operations with dedicated teams, experienced leadership, and structured performance management.",
+    text: "Strengthen your Customer Success operations with dedicated teams, experienced leadership and structured performance management.",
   },
   {
     label: "Complete Function",
     title: "End-to-End Customer Success Management",
-    text: "Build and operate a complete Customer Success function, from defining processes and engagement strategies to managing teams, performance, and continuous improvement.",
+    text: "Build and operate a complete Customer Success function, from defining processes and engagement strategies to managing teams, performance and continuous improvement.",
   },
 ];
 
@@ -142,7 +142,7 @@ export function CsWhatWeDo() {
             title={<T>{"The Right People. The Expertise to Make Them Successful."}</T>}
             titleWidth={700}
             text={
-              <p><T>{"AspenView helps technology companies build, strengthen, and scale their Customer Success capabilities through experienced nearshore professionals and structured service management."}</T></p>
+              <p><T>{"AspenView helps technology companies build, strengthen and scale their Customer Success capabilities through experienced nearshore professionals and structured service management."}</T></p>
             }
           />
           <div className={styles.expand}>
@@ -158,7 +158,7 @@ export function CsWhatWeDo() {
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease }}
-                ><T>{"Whether you need to expand an existing team or establish an entire Customer Success function, we provide the talent, expertise, and operational support to meet your business objectives."}</T></motion.p>
+                ><T>{"Whether you need to expand an existing team or establish an entire Customer Success function, we provide the talent, expertise and operational support to meet your business objectives."}</T></motion.p>
               )}
             </AnimatePresence>
           </div>
@@ -210,11 +210,11 @@ export function CsWhatWeDo() {
 
 /* ---------------- How it works (stepper, ON_CLICK) ---------------- */
 const STAGES = [
-  { label: "Onboard", title: "Onboard", text: "Guide customers through implementation, product education, and initial engagement to accelerate time-to-value." },
+  { label: "Onboard", title: "Onboard", text: "Guide customers through implementation, product education and initial engagement to accelerate time-to-value." },
   { label: "Drive Adoption", title: "Drive Adoption", text: "Help customers understand and maximize product capabilities, encouraging consistent usage and stronger engagement." },
-  { label: "Engage", title: "Engage", text: "Maintain proactive relationships, monitor customer health, address challenges, and demonstrate ongoing value through regular business reviews." },
-  { label: "Retain", title: "Retain", text: "Identify potential risks early, strengthen customer satisfaction, and support structured renewal conversations." },
-  { label: "Expand", title: "Expand", text: "Recognize opportunities to deliver additional value, support upselling and cross-selling, and strengthen long-term account growth." },
+  { label: "Engage", title: "Engage", text: "Maintain proactive relationships, monitor customer health, address challenges and demonstrate ongoing value through regular business reviews." },
+  { label: "Retain", title: "Retain", text: "Identify potential risks early, strengthen customer satisfaction and support structured renewal conversations." },
+  { label: "Expand", title: "Expand", text: "Recognize opportunities to deliver additional value, support upselling and cross-selling and strengthen long-term account growth." },
 ];
 
 export function CsHowItWorks() {
@@ -277,11 +277,11 @@ export function CsHowItWorks() {
 
 /* ---------------- Capabilities (pill selectors, ON_CLICK smart animate 0.3s) ---------------- */
 const CAPS = [
-  { label: "Saas Experience", title: "North American SaaS Experience", text: "Professionals with experience supporting North American SaaS and technology companies, bringing an understanding of their markets, customer expectations, and business environments." },
-  { label: "Lifecycle Expertise", title: "Customer Lifecycle Expertise", text: "A comprehensive understanding of the customer journey, from onboarding and adoption to engagement, renewals, and expansion, ensuring proactive support at every stage." },
-  { label: "Trained Professionals", title: "Trained Customer Success Professionals", text: "Skilled in Customer Success methodologies, account management processes, customer health monitoring, and the tools required to manage relationships effectively." },
+  { label: "Saas Experience", title: "North American SaaS Experience", text: "Professionals with experience supporting North American SaaS and technology companies, bringing an understanding of their markets, customer expectations and business environments." },
+  { label: "Lifecycle Expertise", title: "Customer Lifecycle Expertise", text: "A comprehensive understanding of the customer journey, from onboarding and adoption to engagement, renewals and expansion, ensuring proactive support at every stage." },
+  { label: "Trained Professionals", title: "Trained Customer Success Professionals", text: "Skilled in Customer Success methodologies, account management processes, customer health monitoring and the tools required to manage relationships effectively." },
   { label: "Cultural Alignment", title: "Bilingual, Culturally Aligned Talent", text: "English-proficient professionals based in Latin America, working in aligned time zones and equipped to build strong relationships with North American customers." },
-  { label: "Service Management", title: "Structured Service Management", text: "Established processes, performance monitoring, and quality assurance practices that support consistent service delivery and accountability." },
+  { label: "Service Management", title: "Structured Service Management", text: "Established processes, performance monitoring and quality assurance practices that support consistent service delivery and accountability." },
   { label: "Scalable Expertise", title: "Scalable Customer Success Expertise", text: "Access to professionals across different experience levels, from Customer Success Managers to senior leaders, with the flexibility to strengthen existing teams or build complete functions." },
 ];
 
@@ -301,7 +301,7 @@ export function CsCapabilities() {
           </h2>
           <div className={styles.capsSub}>
             <h3 className={styles.capsSubtitle}><T>{"Our Customer Success Expertise"}</T></h3>
-            <p className={styles.capsText}><T>{"Our nearshore Customer Success professionals combine industry experience, proven processes, and a deep understanding of the customer lifecycle to help SaaS and technology companies strengthen relationships, improve retention, and support sustainable growth."}</T></p>
+            <p className={styles.capsText}><T>{"Our nearshore Customer Success professionals combine industry experience, proven processes and a deep understanding of the customer lifecycle to help SaaS and technology companies strengthen relationships, improve retention and support sustainable growth."}</T></p>
           </div>
         </div>
         <div className={styles.capsBody}>

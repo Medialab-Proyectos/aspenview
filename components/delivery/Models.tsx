@@ -109,7 +109,7 @@ export function MdModels() {
             </span>
           </h2>
           <div className={`${styles.lead} ${styles.leadPale}`}>
-            <p><T>{"At AspenView, we offer flexible nearshore delivery models, from specialized engineering talent and dedicated teams to managed services, helping businesses accelerate growth, improve operational performance, and turn technology investments into measurable results."}</T></p>
+            <p><T>{"At AspenView, we offer flexible nearshore delivery models, from specialized engineering talent and dedicated teams to managed services, helping businesses accelerate growth, improve operational performance and turn technology investments into measurable results."}</T></p>
           </div>
         </div>
         <ModelsTabs />

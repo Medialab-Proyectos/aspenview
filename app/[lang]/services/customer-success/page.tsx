@@ -24,7 +24,7 @@ export default function CustomerSuccessPage() {
       <ShaderCta
         mobilePad={160}
         title={<T>{"Stronger Customer Relationships Start With the Right People."}</T>}
-        text={<T>{"Let's explore how experienced Customer Success professionals can help you improve retention, scale your capabilities, and create more value from every customer relationship."}</T>}
+        text={<T>{"Let's explore how experienced Customer Success professionals can help you improve retention, scale your capabilities and create more value from every customer relationship."}</T>}
         cta={{ label: "Talk to our team", href: ROUTES.contact }}
       />
     </>

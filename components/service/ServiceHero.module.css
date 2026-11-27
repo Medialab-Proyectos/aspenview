@@ -40,6 +40,7 @@
 }
 
 .eyebrowLine {
+  display: none; /* Excel W/C 23 Nov: no dash before section tags */
   width: 44px;
   height: 3px;
   border-radius: 3px;
@@ -109,6 +110,7 @@
 }
 
 .mediaLine {
+  display: none; /* Excel W/C 23 Nov: no dash before section tags */
   width: 31px;
   height: 1px;
 }

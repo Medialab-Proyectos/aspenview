@@ -10,7 +10,7 @@ const A = "/assets/about";
 const PILLARS = [
   { icon: "pillar-energy", w: 63, title: "Speed", text: "Senior teams that start fast, decide fast and ship in weeks, not quarters." },
   { icon: "pillar-spark", w: 32, title: "Quality", text: "Engineering rigor and craft that hold up under real business pressure." },
-  { icon: "pillar-diagram", w: 32, title: "Business Impact", text: "Every engagement tied to an outcome someone is accountable for." },
+  { icon: "pillar-diagram", w: 32, title: "Business Impact", text: "Someone is accountable for every engagement tied to an outcome." },
 ];
 
 export function WhyPillars() {
@@ -108,7 +108,7 @@ export function WhyAiNative() {
             <Eyebrow tone="white"><T>{"AI-NATIVE BY DESIGN"}</T></Eyebrow>
             <span className={`${styles.title} ${styles.titleLight} ${styles.title750}`}><T>{"AI isn't a capability we added to our portfolio. It is part of how we operate."}</T></span>
           </h2>
-          <p className={styles.white16}><T>{"We combine human expertise with AI across how we plan, build and deliver, helping teams move faster, make better-informed decisions and continuously improve execution."}</T></p>
+          <p className={styles.white16}><T>{"We combine human expertise with AI in how we plan, build and deliver. By doing so, we help teams move faster, make better-informed decisions and continuously improve execution."}</T></p>
         </div>
         <div className={styles.aiCards}>
           <article className={`${styles.aiCard} ${styles.aiOperate}`}>
@@ -165,7 +165,7 @@ export function WhyTalent() {
             </h2>
             <div className={`${styles.muted16} ${styles.paras}`}>
               <p><T>{"Great delivery still depends on great people. We connect our clients with high-caliber engineering, data and AI talent across Latin America, combining deep technical expertise with geographic proximity, timezone alignment and close collaboration with North American teams."}</T></p>
-              <p><T>{"The result is access to the capabilities organizations need without compromising how their teams work together."}</T></p>
+              <p><T>{"The result is that organizations gain access to the capabilities they need without compromising how their teams work together."}</T></p>
             </div>
           </div>
           <Chips
@@ -227,7 +227,7 @@ export function WhySpeed() {
             <Eyebrow><T>{"SPEED & QUALITY"}</T></Eyebrow>
             <span className={styles.title}><T>{"Speed Without Sacrificing Quality"}</T></span>
           </h2>
-          <p className={`${styles.muted16} ${styles.max700}`}><T>{"Moving faster only matters if what gets delivered works. Our approach combines rigorous talent selection, readiness, quality practices and ongoing delivery support to help clients accelerate execution while maintaining the standards their business demands."}</T></p>
+          <p className={`${styles.muted16} ${styles.max700}`}><T>{"Moving faster only matters if what you deliver works. Our approach combines rigorous talent selection, team readiness, quality practices and ongoing delivery support. This helps clients accelerate execution while maintaining the standards their business demands."}</T></p>
         </div>
         <ol className={styles.steps}>
           {STEPS.map((s, i) => (

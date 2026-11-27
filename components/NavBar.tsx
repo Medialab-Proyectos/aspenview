@@ -308,7 +308,7 @@ export default function NavBar() {
               </div>
               <div className={styles.sbFooter}>
                 <img alt="" src="/assets/nav/sidebar-line.svg" className={styles.sbLine} />
-                <p><T>{"@ 2026 AspenView Technology Partners. All rights reserved."}</T></p>
+                <p><T>{"© 2026 AspenView Technology Partners. All rights reserved."}</T></p>
               </div>
             </motion.aside>
           </>

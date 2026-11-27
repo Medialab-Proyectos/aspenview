@@ -761,3 +761,6 @@
 
   .ctaInner { padding-block: 120px; }
 }
+
+/* Excel W/C 23 Nov: "Aureum" in the brand yellow, as on the Home talent card (Figma #f4c544) */
+.title .aureumName { color: var(--aspen-color-status-warning); }

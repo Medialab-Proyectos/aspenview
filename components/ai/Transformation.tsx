@@ -185,7 +185,7 @@ export function AitOutcomes() {
           <h2 className={styles.title}><T>{"Beyond Efficiency."}</T><br />
             <strong><T>{"Unlocking New Value."}</T></strong>
           </h2>
-          <p className={`${styles.leadLarge} ${styles.leadMuted}`}><T>{"When AI is embedded into how a business operates, the opportunity goes beyond incremental improvements to unlock new capabilities, growth, and scalable value creation."}</T></p>
+          <p className={`${styles.leadLarge} ${styles.leadMuted}`}><T>{"When AI is embedded into how a business operates, the opportunity goes beyond incremental improvements to unlock new capabilities, growth and scalable value creation."}</T></p>
         </div>
         <div className={styles.outcomes}>
           {OUTCOMES.map((o, i) => (

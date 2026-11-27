@@ -6,11 +6,11 @@ import { T } from "@/components/i18n/T";
 
 /* ---------- How we deliver (2398:29026) ---------- */
 const PHASES = [
-  { title: "Discover", text: "Goals, constraints, and current state.", ai: "AI-assisted discovery & opportunity sizing" },
+  { title: "Discover", text: "Goals, constraints and current state.", ai: "AI-assisted discovery & opportunity sizing" },
   { title: "Design", text: "Architecture and agent guardrails.", ai: "AI-generated options, senior-reviewed" },
   { title: "Build", text: "Agents, data models, integrations.", ai: "Agents pair-program alongside our engineers" },
   { title: "Deploy", text: "Release through enterprise quality gates.", ai: "Automated testing & quality gates" },
-  { title: "Optimize", text: "Monitor, refine, and expand capabilities.", ai: "Continuous AI-driven monitoring & tuning" },
+  { title: "Optimize", text: "Monitor, refine and expand capabilities.", ai: "Continuous AI-driven monitoring & tuning" },
 ];
 
 export function SfDeliver() {
@@ -99,7 +99,7 @@ export function SfUseCases() {
                   <li key={it}><T>{it}</T></li>
                 ))}
               </ul>
-              <LinkButton href={`${ROUTES.contact}?tab=partner&need=${u.title.toLowerCase()}`} className={styles.useCta}>
+              <LinkButton href={`${ROUTES.contact}?tab=partner&challenge=${u.title.toLowerCase()}`} className={styles.useCta}>
                 <T>{u.cta}</T>
               </LinkButton>
             </article>
@@ -116,14 +116,14 @@ const QUICK = [
     icon: "qs-course-up",
     name: "SDR Agent",
     cta: "Get Your SDR Agent",
-    text: "Qualifies inbound leads, routes them to the right rep, and never lets a hot opportunity go cold.",
+    text: "Qualifies inbound leads, routes them to the right rep and never lets a hot opportunity go cold.",
     items: ["Automated lead qualification & scoring", "Smart routing to the right AE", "24/7 first-touch response"],
   },
   {
     icon: "qs-chat-line",
     name: "Customer Service Agent",
     cta: "Get Your Service Agent",
-    text: "Categorizes tickets, answers FAQs, and deflects volume so your team can focus on the complex cases.",
+    text: "Categorizes tickets, answers FAQs and deflects volume so your team can focus on the complex cases.",
     items: ["Automatic case categorization & routing", "Instant FAQ resolution", "Reduced handle time & ticket backlog"],
   },
   {
@@ -176,7 +176,7 @@ export function SfQuickStarts() {
                     <p className={styles.qsTimelineLabel}><T>{"TIMELINE"}</T></p>
                     <p className={styles.qsTimeline}><T>{"10 Days"}</T></p>
                   </div>
-                  <PrimaryButton href={`${ROUTES.contact}?tab=partner`} arrow className={styles.qsCta}>
+                  <PrimaryButton href={`${ROUTES.contact}?tab=partner&agent=${encodeURIComponent(q.name)}`} arrow className={styles.qsCta}>
                     <T>{q.cta}</T>
                   </PrimaryButton>
                 </div>

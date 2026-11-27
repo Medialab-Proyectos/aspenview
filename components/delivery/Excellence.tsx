@@ -68,7 +68,7 @@ export function ExHero() {
               <span><T>{"Excellence"}</T></span><T>{" at"}</T><br /><T>{"Every Stage."}</T></h1>
             <div className={styles.heroText}>
               <p className={styles.heroSub}><T>{"From a confident start to lasting business impact."}</T></p>
-              <p><T>{"We combine structured onboarding, disciplined execution, and continuous oversight to deliver quality and measurable results across every IT engagement."}</T></p>
+              <p><T>{"We combine structured onboarding, disciplined execution and continuous oversight to deliver quality and measurable results across every IT engagement."}</T></p>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function ExOnboarding() {
         <div className={styles.header}>
           <StepEyebrow num="01" label="A STRONG START" step={1} />
           <h2 className={styles.title}><T>{"Onboarding. Aligned From Day One."}</T></h2>
-          <p className={styles.lead}><T>{"We align your priorities, teams, and expectations from the start, creating a clear foundation for success."}</T></p>
+          <p className={styles.lead}><T>{"We align your priorities, teams and expectations from the start, creating a clear foundation for success."}</T></p>
         </div>
         <div className={styles.cards}>
           {ONBOARD.map((c, i) => (
@@ -136,7 +136,7 @@ export function ExLaunch() {
         <StepEyebrow num="02" label="CLIENT LAUNCH" step={2} tone="pale" center />
         <div className={styles.launchCopy}>
           <h2 className={styles.launchTitle}><T>{"A Seamless Client Launch. Built for Continuity."}</T></h2>
-          <p className={styles.launchText}><T>{"From kickoff to operational readiness, our structured Client Launch process aligns teams, technology, and responsibilities to ensure a smooth transition and confident delivery from day one."}</T></p>
+          <p className={styles.launchText}><T>{"From kickoff to operational readiness, our structured Client Launch process aligns teams, technology and responsibilities to ensure a smooth transition and confident delivery from day one."}</T></p>
         </div>
       </div>
     </section>
@@ -144,10 +144,10 @@ export function ExLaunch() {
 }
 
 const PILLARS = [
-  { title: "Structured Launch Planning", text: "Clear scope, milestones, resources, and responsibilities aligned from the start." },
-  { title: "Technical & Team Integration", text: "Teams, workflows, and technical environments ready for execution." },
+  { title: "Structured Launch Planning", text: "Clear scope, milestones, resources and responsibilities aligned from the start." },
+  { title: "Technical & Team Integration", text: "Teams, workflows and technical environments ready for execution." },
   { title: "Knowledge Continuity", text: "Structured knowledge transfer to preserve expertise and minimize disruption." },
-  { title: "Controlled Transition", text: "Defined handoffs, readiness checkpoints, and a smooth transition into ongoing delivery." },
+  { title: "Controlled Transition", text: "Defined handoffs, readiness checkpoints and a smooth transition into ongoing delivery." },
 ];
 
 export function ExPillars() {
@@ -199,7 +199,7 @@ export function ExQuality() {
         <div className={styles.header}>
           <StepEyebrow num="03" label="QUALITY AT EVERY STEP" step={3} />
           <h2 className={styles.title}><T>{"Quality You Can Measure."}</T></h2>
-          <p className={styles.lead}><T>{"We combine technical oversight, transparent governance, and measurable performance to maintain consistent quality."}</T></p>
+          <p className={styles.lead}><T>{"We combine technical oversight, transparent governance and measurable performance to maintain consistent quality."}</T></p>
         </div>
         <div className={styles.quality}>
           {QUALITY.map((q, i) => (
@@ -237,7 +237,7 @@ export function ExSuccess() {
         <div className={styles.header}>
           <StepEyebrow num="04" label="SUCCESS THAT CONTINUES" step={4} tone="dark" />
           <h2 className={`${styles.title} ${styles.titleLight}`}><T>{"Committed Beyond Delivery."}</T></h2>
-          <p className={`${styles.lead} ${styles.leadPale}`}><T>{"We stay connected, anticipate evolving needs, and continuously improve to create lasting value."}</T></p>
+          <p className={`${styles.lead} ${styles.leadPale}`}><T>{"We stay connected, anticipate evolving needs and continuously improve to create lasting value."}</T></p>
         </div>
         <div className={styles.success}>
           <article className={styles.successFeature}>
@@ -283,7 +283,7 @@ export function ExCta() {
       <div className={`wrap ${styles.ctaInner}`}>
         <div className={styles.ctaCopy}>
           <h2 className={styles.ctaTitle}><T>{"Your Technology Priorities Deserve More Than Great Execution."}</T></h2>
-          <p className={styles.ctaText}><T>{"Let’s align your teams, protect continuity, and turn disciplined delivery into measurable business impact at every stage."}</T></p>
+          <p className={styles.ctaText}><T>{"Let’s align your teams, protect continuity and turn disciplined delivery into measurable business impact at every stage."}</T></p>
         </div>
         <div className={styles.ctaAction}>
           <PrimaryButton href={ROUTES.contact} arrow><T>{"Let’s Talk About Your Project"}</T></PrimaryButton>

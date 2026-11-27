@@ -22,21 +22,21 @@ const ITEMS = [
     icon: "/assets/icons/database-white.svg",
     bigIcon: "/assets/icons/database-dark.svg",
     tag: "Trust / governance",
-    text: "AI can only perform as well as the data beneath it. We unify, govern, and structure enterprise data so models can operate with accuracy, context, and trust.",
+    text: "AI can only perform as well as the data beneath it. We unify, govern and structure enterprise data so models can operate with accuracy, context and trust.",
   },
   {
     label: "Engineering",
     icon: "/assets/icons/chip-white.svg",
     bigIcon: "/assets/icons/chip-dark.svg",
     tag: "Production / scale",
-    text: "We build the applications, platforms, and integrations that move AI from prototype to production, securely, reliably, and at enterprise scale.",
+    text: "We build the applications, platforms and integrations that move AI from prototype to production securely, reliably and at enterprise scale.",
   },
   {
     label: "Intelligent Agents",
     icon: "/assets/icons/share-circle-white.svg",
     bigIcon: "/assets/icons/share-circle-dark.svg",
     tag: "Automation / autonomy",
-    text: "We design intelligent systems that reason across real workflows, coordinate tools, and remove repetitive work while keeping people in control of consequential decisions.",
+    text: "We design intelligent systems that reason across real workflows, coordinate tools and remove repetitive work while keeping people in control of consequential decisions.",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function AiJourney() {
           </h2>
           <div className={styles.sub}>
             <h3 className={styles.subtitle}><T>{"AI-Native by Design"}</T></h3>
-            <p className={styles.lead}><T>{"We help organizations move from AI ambition to operational impact connecting transformation, data, engineering and intelligent automation."}</T></p>
+            <p className={styles.lead}><T>{"We help organizations move from AI ambition to operational impact by connecting transformation, data, engineering and intelligent automation."}</T></p>
             <PrimaryButton href={ROUTES.aiTransformation} arrow className={styles.cta}><T>{"Put AI to Work"}</T></PrimaryButton>
           </div>
         </div>

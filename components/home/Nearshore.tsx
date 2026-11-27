@@ -26,7 +26,7 @@ export default function Nearshore() {
             <div className={styles.body}>
               <div className={styles.titleGroup}>
                 <h2 className={styles.title}><T>{"Nearshore Talent. Fully Integrated With Your Team."}</T></h2>
-                <p className={styles.lead}><T>{"Our engineers work across Colombia, Argentina, Mexico, Brazil, Peru, and Puerto Rico, aligned to your working hours and integrated into your teams."}</T></p>
+                <p className={styles.lead}><T>{"Our engineers work across Colombia, Argentina, Mexico, Brazil, Peru and Puerto Rico, aligned to your working hours and integrated into your teams."}</T></p>
               </div>
               <div className={styles.benefits}>
                 <h3 className={styles.benefitsTitle}><T>{"Benefits:"}</T></h3>

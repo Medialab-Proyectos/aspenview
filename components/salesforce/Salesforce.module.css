@@ -632,3 +632,54 @@
     width: 170px;
   }
 }
+
+/* Excel W/C 23 Nov #95 + #68: the four platform cards share their rows through subgrid (logo, title, divider,
+   copy, Capabilities, divider, button), so they have the same height and every row starts at the same line in
+   EN and ES. Spacing tightened so the section takes less room. */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0 16px;
+}
+
+.productPair,
+.productMain,
+.productHead,
+.productCopy,
+.productFoot { display: contents; }
+
+.product {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 7;
+  row-gap: 20px;
+  min-width: 0;
+  padding: var(--card-s-x) var(--card-s-x) var(--card-m-y);
+}
+
+.product > * { min-width: 0; }
+.productTitle { align-self: start; }
+.productText { align-self: start; }
+.productCaps { align-self: start; }
+.productBtn { align-self: end; }
+
+.productCapsTitle { padding-block: 4px; }
+.productCaps .capList { margin-top: 12px; }
+.capList { gap: 8px; }
+.capList li { line-height: 1.4; }
+
+@media (max-width: 1199px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+}
+
+@media (max-width: 767px) {
+  .products {
+    grid-template-columns: none;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 315px;
+    gap: 0 8px;
+  }
+  .product { flex: none; }
+}

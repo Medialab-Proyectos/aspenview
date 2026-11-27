@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
       <><T>{"The AI-Native Technology Partner Built "}</T><strong><T>{"to Move Fast."}</T></strong>
       </>
     ),
-    text: "We help organizations build and scale technology teams faster, combining expert engineering across Latin America with AI-powered delivery.",
+    text: "We help organizations build and scale technology faster, combining expert engineering across Latin America with AI-powered delivery.",
     cta: "Accelerate your next move",
     href: ROUTES.aiTransformation,
   },
@@ -36,9 +36,10 @@ const SLIDES: Slide[] = [
       <><T>{"Fortune 500 Experience. "}</T><strong><T>{"Focused on Your Growth"}</T></strong>.
       </>
     ),
-    text: "Work with a technology partner led by executives who’ve helped some of the world’s largest organizations solve complex business challenges.",
+    text: "Work with a technology partner led by executives who have solved the most complex business challenges for some of the world’s largest organizations.",
     cta: "Discover who we are",
-    href: ROUTES.whoWeAre,
+    /* Excel W/C 23 Nov: Leadership banner CTA goes to Why AspenView */
+    href: ROUTES.whyAspenview,
   },
   {
     eyebrow: "Talent",

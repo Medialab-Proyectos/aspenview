@@ -14,13 +14,13 @@ const MODELS = [
   {
     icon: "course-up-blue",
     title: "We Execute With Precision",
-    text: "Structured onboarding, seamless integration, and clear accountability.",
+    text: "Structured onboarding, seamless integration and clear accountability.",
     pos: styles.cardMid,
   },
   {
     icon: "compass-big-blue",
     title: "We Ensure Lasting Quality",
-    text: "Continuous oversight, measurable performance, and proactive support.",
+    text: "Continuous oversight, measurable performance and proactive support.",
     pos: styles.cardBottom,
   },
 ];
@@ -36,7 +36,7 @@ export default function Delivery() {
               <span className={styles.title}><T>{"Your Priorities. Our Delivery Commitment."}</T></span>
             </h2>
             <div className={styles.textGroup}>
-              <p className={styles.lead}><T>{"We work as an extension of your technology teams, bringing the engineering expertise, execution discipline, and commitment needed to make every engagement successful."}</T></p>
+              <p className={styles.lead}><T>{"We work as an extension of your technology teams, bringing the engineering expertise, execution discipline and commitment needed to make every engagement successful."}</T></p>
               <PrimaryButton href={ROUTES.deliveryExcellence} arrow><T>{"Explore How We Deliver"}</T></PrimaryButton>
             </div>
           </div>

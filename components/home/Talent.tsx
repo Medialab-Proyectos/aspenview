@@ -22,7 +22,7 @@ const CARDS = [
     label: "02 / THE SYSTEM",
     name: "Vantage",
     title: "Matching Talent With Precision",
-    body: "Our proprietary AI platform, Vantage, combines intelligent matching, technical validation, and candidate verification to accelerate confident selection.",
+    body: "Our proprietary AI platform, Vantage, combines intelligent matching, technical validation and candidate verification to accelerate confident selection.",
     video: "/videos/talent-vantage.webm",
     ratio: "640 / 320",
   },
@@ -30,7 +30,7 @@ const CARDS = [
     label: "03 / THE PROCESS",
     name: "RevMax Agile Delivery",
     title: "Accelerating Delivery Through Agility",
-    body: "RevMax Agile Delivery connects Talent Acquisition, Sales, and Delivery through a structured, agile process with daily coordination and quality checkpoints.",
+    body: "RevMax Agile Delivery connects Talent Acquisition, Sales and Delivery through a structured, agile process with daily coordination and quality checkpoints.",
     video: "/videos/talent-process.webm",
     ratio: "640 / 320",
   },
@@ -38,7 +38,7 @@ const CARDS = [
     label: "04 / THE TEAM",
     name: "Experienced Talent Specialists",
     title: "Expertise Behind Every Decision",
-    body: "Our engineering-certified Talent Acquisition specialists work alongside technical experts to assess capabilities, validate quality, and ensure the right fit.",
+    body: "Our engineering-certified Talent Acquisition specialists work alongside technical experts to assess capabilities, validate quality and ensure the right fit.",
     video: "/videos/talent-specialists.webm",
     ratio: "640 / 320",
   },
@@ -115,7 +115,7 @@ export default function Talent() {
             </h2>
             <div className={styles.side}>
               <h3 className={styles.subtitle}><T>{"Four Strengths. One Delivery Advantage."}</T></h3>
-              <p className={styles.lead}><T>{"We combine proactive talent planning, AI-powered technology, agile execution, and expert oversight to deliver the engineering talent and technology teams your business needs, faster and with confidence."}</T></p>
+              <p className={styles.lead}><T>{"We combine proactive talent planning, AI-powered technology, agile execution and expert oversight to deliver the engineering talent and technology teams your business needs, faster and with confidence."}</T></p>
               <LinkButton href={ROUTES.talentEnablement}><T>{"Explore Our Talent Enablement"}</T></LinkButton>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function Talent() {
           </div>
           <div className={styles.qualityCopy}>
             <h3 className={styles.qualityTitle}><T>{"Quality Continues Beyond Deployment."}</T></h3>
-            <p className={styles.qualityText}><T>{"Dedicated Engineering Managers, structured onboarding, and A+ Standards ensure continuous performance, accountability, and improvement throughout every engagement."}</T></p>
+            <p className={styles.qualityText}><T>{"Dedicated Engineering Managers, structured onboarding and A+ Standards ensure continuous performance, accountability and improvement throughout every engagement."}</T></p>
           </div>
         </div>
       </section>

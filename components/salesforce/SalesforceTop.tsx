@@ -1,4 +1,5 @@
 import Logo from "../Logo";
+import CapsSync from "./CapsSync";
 import { Eyebrow, PrimaryButton } from "../ui";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Salesforce.module.css";
@@ -100,7 +101,7 @@ export function SfWhy() {
 }
 
 /* ---------- Products (2385:30426) ---------- */
-type Product = { logo: React.ReactNode; title: string; text: string; caps: string[]; cta: string };
+type Product = { logo: React.ReactNode; title: string; text: string; caps: string[]; cta: string; solution: string };
 
 const PRODUCTS: Product[] = [
   {
@@ -113,6 +114,7 @@ const PRODUCTS: Product[] = [
     text: "Design and deploy production-grade AI agents that transform how teams serve, sell and operate, with enterprise-ready orchestration and governance.",
     caps: ["Custom Agent Design", "Prompt Engineering & Guardrails", "Agent Orchestration", "Tool Integration", "Measurable ROI"],
     cta: "Explore Agentforce",
+    solution: "Agentforce",
   },
   {
     logo: (
@@ -124,6 +126,7 @@ const PRODUCTS: Product[] = [
     text: "Unify customer and enterprise data into a trusted foundation that gives Agentforce, and your teams, the context to act intelligently.",
     caps: ["Unified Customer View", "Data Integration & Unification", "Identity Resolution", "Real-Time Customer Insights", "AI-Ready Data Foundation"],
     cta: "Explore Data 360",
+    solution: "Data 360",
   },
   {
     logo: (
@@ -139,6 +142,7 @@ const PRODUCTS: Product[] = [
     text: "Put Agentforce directly into the tools teams already use, enabling AI-powered conversations, approvals and workflows without leaving the channel.",
     caps: ["AI-Powered Collaboration", "Employee Productivity", "AI-Powered Workflows", "In-Channel Approvals", "Agentforce Integration"],
     cta: "Explore Slack & Claudeforce",
+    solution: "Slack",
   },
   {
     logo: (
@@ -151,7 +155,8 @@ const PRODUCTS: Product[] = [
     title: "Connect AI to the Systems That Run Your Business",
     text: "Connect Salesforce, Agentforce and Data 360 across enterprise and legacy systems through secure, real-time integrations.",
     caps: ["API-Led Integration", "Agent Orchestration", "Legacy System Connectivity", "Secure Integrations", "Real-Time Data Flow"],
-    cta: "Explore Mulesoft",
+    cta: "Explore MuleSoft",
+    solution: "MuleSoft",
   },
 ];
 
@@ -160,6 +165,7 @@ export function SfProducts() {
     <section className={styles.productsWrap}>
       <div className={styles.dark}>
         <div className={`wrap ${styles.section}`}>
+          <CapsSync selector="details[data-caps]" />
           <div className={styles.products}>
             {[PRODUCTS.slice(0, 2), PRODUCTS.slice(2)].map((pair, i) => (
               <div key={i} className={styles.productPair}>
@@ -175,7 +181,7 @@ export function SfProducts() {
                         </div>
                       </div>
                       {/* Excel 53: capabilities open on demand instead of all being shown at once */}
-                      <details className={styles.productCaps}>
+                      <details className={styles.productCaps} data-caps>
                         <summary className={styles.productCapsTitle}>
                           <h4><T>{"Capabilities"}</T></h4>
                           <span className={styles.capsToggle} aria-hidden />
@@ -194,7 +200,7 @@ export function SfProducts() {
                     </div>
                     <div className={styles.productFoot}>
                       <img alt="" src="/assets/salesforce/card-line.svg" className={styles.productLine} />
-                      <PrimaryButton href={`${ROUTES.contact}?topic=salesforce`} className={styles.productBtn}>
+                      <PrimaryButton href={`${ROUTES.contact}?tab=partner&solution=${encodeURIComponent(p.solution)}`} className={styles.productBtn}>
                         <T>{p.cta}</T>
                       </PrimaryButton>
                     </div>

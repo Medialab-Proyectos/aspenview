@@ -227,6 +227,44 @@
 
 .optionActive { background: var(--aspen-color-brand-pale); }
 
+/* long lists (17 agents, 19 use cases) scroll inside the dropdown */
+.options { max-height: min(336px, 50vh); overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---------- Radio group (UI Kit RadioButton/PC 3:3906) ---------- */
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aspen-color-ink-muted);
+  font-size: var(--text-body-variable-2);
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+  cursor: pointer;
+}
+
+.radio input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.radio img { transition: transform 0.2s var(--ease-out); }
+.radio:active img { transform: scale(0.92); }
+.radio input:focus-visible + img { outline: 2px solid var(--aspen-color-brand-primary); outline-offset: 2px; border-radius: 50%; }
+
+/* conditional questions ease in when they appear */
+.reveal { animation: fieldIn 0.32s var(--ease-out) both; }
+
+@keyframes fieldIn {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
+
 .textarea {
   width: 100%;
   height: 128px;

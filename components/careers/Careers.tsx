@@ -41,13 +41,13 @@ export function CareersCulture() {
               <h2 className={styles.mainTitle}><T>{"Our Culture"}</T></h2>
               <span className={styles.pillOutline}><T>{"Rooted in people"}</T></span>
             </div>
-            <p className={styles.muted16}><T>{"Our culture is built on trust, ambition, and long-term growth. We combine global standards with respect for local culture, creating an environment where talent thrives."}</T></p>
+            <p className={styles.muted16}><T>{"Our culture is built on trust, ambition and long-term growth. We combine global standards with respect for local culture, creating an environment where talent thrives."}</T></p>
           </div>
           <div className={styles.cultureSub}>
             <h3 className={styles.sub24}><T>{"A Modern Workplace"}</T></h3>
             <div className={`${styles.muted16} ${styles.paras}`}>
-              <p><T>{"At AspenView, we blend the discipline and performance of U.S. business culture with the depth, adaptability, and richness of Latin American talent, creating a global, high-performing workplace built on collaboration, trust, and inclusivity."}</T></p>
-              <p><T>{"We intentionally create an environment where individuals feel supported, empowered, and positioned to succeed. Our culture is grounded in mutual respect, and a shared commitment to growth, both for our clients and for one another."}</T></p>
+              <p><T>{"At AspenView, we blend the discipline and performance of U.S. business culture with the depth, adaptability and richness of Latin American talent, creating a global, high-performing workplace built on collaboration, trust and inclusivity."}</T></p>
+              <p><T>{"We intentionally create an environment where individuals feel supported, empowered and positioned to succeed. Our culture is grounded in mutual respect, and a shared commitment to growth, both for our clients and for one another."}</T></p>
             </div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function CareersGrowth() {
             <span><T>{"Go Further."}</T></span>
           </h2>
           <p className={styles.growText}><T>{"When our people grow, AspenView grows with them. That’s why we foster an environment where"}</T>{" "}
-            <strong><T>{"talent accelerates with purpose"}</T></strong><T>{", equipping our teams with the tools, guidance, and momentum to unlock their full potential and drive meaningful impact."}</T></p>
+            <strong><T>{"talent accelerates with purpose"}</T></strong><T>{", equipping our teams with the tools, guidance and momentum to unlock their full potential and drive meaningful impact."}</T></p>
         </div>
       </div>
       <div className={`wrap ${styles.evp}`}>
@@ -79,7 +79,7 @@ export function CareersGrowth() {
           <h2 className={styles.evpHeading}><T>{"The AspenView Employee Value Promise"}</T></h2>
           <div className={styles.evpIntro}>
             <p><T>{"At AspenView, we believe exceptional talent deserves an exceptional environment."}</T></p>
-            <p><T>{"Our Employee Value Promise defines how we attract, develop, engage, and retain our team, creating a workplace where individuals can accelerate their growth, contribute meaningfully, and build impactful, enduring careers. When our people grow, "}</T><span><T>{"AspenView grows with them."}</T></span>
+            <p><T>{"Our Employee Value Promise defines how we attract, develop, engage and retain our team, creating a workplace where individuals can accelerate their growth, contribute meaningfully and build impactful, enduring careers. When our people grow, "}</T><span><T>{"AspenView grows with them."}</T></span>
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export function CareersValues() {
   return (
     <section className={styles.gap}>
       <div className={styles.quoteBand}>
-        <p className={`wrap ${styles.quote}`}><T>{"“We accelerate success by connecting clients, talent, and technology.”"}</T></p>
+        <p className={`wrap ${styles.quote}`}><T>{"“We accelerate success by connecting clients, talent and technology.”"}</T></p>
       </div>
       <div className={styles.horizon}>
         <img alt="" src={`${A}/horizon.jpg`} className={styles.bgImg} />
@@ -104,14 +104,14 @@ export function CareersValues() {
             <h2 className={`${styles.mainTitle} ${styles.light}`}><T>{"Expand Your Professional Horizon"}</T></h2>
             <div className={styles.horizonText}>
               <p><T>{"We partner with leading U.S. enterprises and bring together leadership with deep global experience."}</T></p>
-              <p><T>{"For our team, that means continuous learning, high standards, and the opportunity to grow by solving real-world challenges at scale."}</T></p>
+              <p><T>{"For our team, that means continuous learning, high standards and the opportunity to grow by solving real-world challenges at scale."}</T></p>
             </div>
           </div>
         </div>
       </div>
       <div className={`wrap ${styles.whyHead}`}>
         <span className={styles.pillSolid}><T>{"Why AspenView"}</T></span>
-        <h2 className={styles.whyTitle}><T>{"At AspenView Technology Partners, we live our values each day. They guide how we engage with clients, partners, and each other."}</T></h2>
+        <h2 className={styles.whyTitle}><T>{"At AspenView Technology Partners, we live our values each day. They guide how we engage with clients, partners and each other."}</T></h2>
       </div>
       <div className="wrap">
         <ValueCards />
@@ -161,9 +161,9 @@ export function CareersTestimonials() {
 
 /* ---------- Hiring process (1048:5775) ---------- */
 const STEPS = [
-  { title: "Application Review", text: "Our team carefully reviews your experience, skills, and alignment with AspenView opportunities." },
-  { title: "Talent Screening", text: "Initial conversation with our People team to understand your goals, expertise, and career fit." },
-  { title: "Technical & Role Interviews", text: "Collaborative interviews focused on technical capability, communication, and role-specific strengths." },
+  { title: "Application Review", text: "Our team carefully reviews your experience, skills and alignment with AspenView opportunities." },
+  { title: "Talent Screening", text: "Initial conversation with our People team to understand your goals, expertise and career fit." },
+  { title: "Technical & Role Interviews", text: "Collaborative interviews focused on technical capability, communication and role-specific strengths." },
   { title: "Final Match & Offer", text: "Successful candidates receive final client alignment and a competitive offer to join our network." },
 ];
 const FLAGS = [
@@ -183,12 +183,12 @@ export function CareersHiring() {
           <p className={styles.hiringEyebrow}><T>{"Hiring process overview"}</T></p>
           <div className={styles.hiringBlock}>
             <h2 className={styles.title40}><T>{"What to Expect"}</T><br /><T>{"When You Apply"}</T></h2>
-            <p className={styles.muted20}><T>{"Our hiring process is designed to be transparent, efficient, and candidate-centered, ensuring every step reflects our commitment to people, excellence, and opportunity."}</T></p>
+            <p className={styles.muted20}><T>{"Our hiring process is designed to be transparent, efficient and candidate-centered, ensuring every step reflects our commitment to people, excellence and opportunity."}</T></p>
           </div>
           <img alt="" src={`${A}/hire-line.svg`} className={styles.hireLine} />
           <div className={styles.hiringBlock}>
             <h2 className={styles.title40}><T>{"Where We Hire"}</T></h2>
-            <p className={styles.muted20}><T>{"We hire across Latin America’s strongest talent hubs, connecting exceptional professionals with global opportunities in engineering, delivery, operations, and beyond."}</T></p>
+            <p className={styles.muted20}><T>{"We hire across Latin America’s strongest talent hubs, connecting exceptional professionals with global opportunities in engineering, delivery, operations and beyond."}</T></p>
             <div className={styles.flags}>
               {FLAGS.map((f, i) => (
                 <img key={f.alt} alt={f.alt} src={`${A}/flag-${i + 1}.png`} width={f.w} height={34} />
@@ -227,14 +227,14 @@ const TEAM = [
     href: "https://www.linkedin.com/in/adolfojgarcia/",
     name: "Adolfo Garcia",
     role: "People Operations Partner",
-    bio: "Adolfo helps create a workplace where people feel supported, connected, and empowered to grow, bringing 7+ years of experience in talent management, employee engagement, and building teams across global markets.",
+    bio: "Adolfo helps create a workplace where people feel supported, connected and empowered to grow, bringing 7+ years of experience in talent management, employee engagement and building teams across global markets.",
   },
   {
     img: "team-3.jpg",
     href: "https://www.linkedin.com/in/ivanhr/",
     name: "Ivan Gomez",
     role: "Senior Manager, Talent Operations",
-    bio: "Ivan helps bring great talent and opportunities together at AspenView, drawing on 15+ years of experience building and growing teams across North America, LATAM, and EMEA.",
+    bio: "Ivan helps bring great talent and opportunities together at AspenView, drawing on 15+ years of experience building and growing teams across North America, LATAM and EMEA.",
   },
 ];
 
@@ -293,7 +293,7 @@ export function CareersJoin() {
           <div className={styles.crewCopy}>
             <div className={styles.crewText}>
               <h2 className={`${styles.mainTitle} ${styles.light}`}><T>{"Become Part of the AspenCrew"}</T></h2>
-              <p><T>{"At AspenView, we believe people and technology drive transformative change. Join a team that values your expertise, fosters your growth, and empowers you to make a lasting impact."}</T></p>
+              <p><T>{"At AspenView, we believe people and technology drive transformative change. Join a team that values your expertise, fosters your growth and empowers you to make a lasting impact."}</T></p>
             </div>
             <PrimaryButton href={JOBS_URL} external><T>{"View AspenView open positions"}</T></PrimaryButton>
           </div>

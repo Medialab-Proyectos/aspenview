@@ -972,3 +972,12 @@
   .teamCard { flex-basis: 262px; }
   .crewInner { min-height: 520px; }
 }
+
+/* Excel W/C 23 Nov #70: on tablet/mobile the value cards sat flush against "Our People in Their Words" and looked
+   overlapped; keep a clear gap between the two sections. */
+@media (max-width: 1199px) {
+  .testimonials.gap { margin-top: 48px; }
+}
+@media (max-width: 767px) {
+  .testimonials.gap { margin-top: 32px; }
+}

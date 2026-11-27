@@ -22,7 +22,7 @@ export default function Closing() {
                   <img alt="Rooted in people, powered by connection" src="/assets/home/rooted-in-people.png" />
                 </div>
               </div>
-              <p className={styles.careersText}><T>{"Every engagement we deliver is only as strong as the people behind it. We built a culture where global standards meet local connection, where quality talent grows without limits, speed comes from people who show up ready, and authenticity is simply how we work, with clients and with each other."}</T></p>
+              <p className={styles.careersText}><T>{"Every engagement we deliver is only as strong as the people behind it. We’ve built a culture focused on meeting global standards while staying connected locally, investing in the growth of our employees and teams, delivering speed through preparedness and, above all, celebrating authenticity with both clients and one another."}</T></p>
             </div>
             <div className={styles.careersCta}>
               <h2 className={styles.careersTitle}><T>{"Want to Be Part of the AspenCrew?"}</T></h2>

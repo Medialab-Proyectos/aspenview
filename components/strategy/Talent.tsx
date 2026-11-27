@@ -48,7 +48,7 @@ export function TeHero() {
             <h1 className={styles.heroTitle}><T>{"Engineering Talent."}</T><br />
               <strong><T>{"Built for What’s Next."}</T></strong>
             </h1>
-            <p className={styles.heroText}><T>{"Great engineering starts long before deployment. We combine proactive talent planning, proprietary AI technology, and experienced specialists to help you access, validate, and sustain the expertise your business needs."}</T></p>
+            <p className={styles.heroText}><T>{"Great engineering starts long before deployment. We combine proactive talent planning, proprietary AI technology and experienced specialists to help you access, validate and sustain the expertise your business needs."}</T></p>
           </div>
           <PrimaryButton href={TALENT_CONTACT} arrow className={styles.heroBtn}><T>{"Let’s Talk Talent"}</T></PrimaryButton>
         </div>
@@ -82,7 +82,7 @@ export function TeAdvantage() {
         <div className={styles.header}>
           <StepLabel num="01" label="The Advantage" />
           <h2 className={styles.title}><T>{"Talent That Moves Business Forward."}</T></h2>
-          <p className={styles.lead}><T>{"The right engineering talent takes more than a great match. Our approach connects four strengths: Aureum’s proactive planning, Vantage’s intelligent matching, RevMax’s agile execution, and experienced talent specialists, to turn engineering requirements into sustained delivery performance."}</T><br />
+          <p className={styles.lead}><T>{"The right engineering talent takes more than a great match. Our approach connects four strengths: Aureum’s proactive planning, Vantage’s intelligent matching, RevMax’s agile execution and experienced talent specialists, to turn engineering requirements into sustained delivery performance."}</T><br />
             <br /><T>{"Three connected stages. One talent advantage."}</T></p>
         </div>
         <div className={styles.advScroll}>
@@ -131,7 +131,7 @@ export function TeBuildAhead() {
         <div className={styles.header}>
           <StepLabel num="02" label="Build Ahead" />
           <h2 className={styles.title}>
-            <strong><T>{"Aureum:"}</T></strong><T>{" Role Ready, Offer Ready."}</T><br /><T>{"Ahead of Your Need."}</T></h2>
+            <strong className={styles.aureumName}><T>{"Aureum:"}</T></strong><T>{" Role Ready, Offer Ready."}</T><br /><T>{"Ahead of Your Need."}</T></h2>
         </div>
         <div className={styles.aureum}>
           <p className={styles.aureumText}><T>{"AspenView invests ahead of anticipated demand, forecasting talent needs up to 18 months into the future."}</T></p>
@@ -214,7 +214,7 @@ export function TeLead() {
         <div className={styles.header}>
           <StepLabel num="04" label="Lead" />
           <h2 className={styles.title}><T>{"Excellence Beyond Day One"}</T></h2>
-          <p className={styles.lead}><T>{"Our commitment continues beyond placement. Experienced talent specialists and engineering managers provide the human expertise, accountability, and ongoing performance oversight needed to sustain engineering quality throughout the engagement."}</T></p>
+          <p className={styles.lead}><T>{"Our commitment continues beyond placement. Experienced talent specialists and engineering managers provide the human expertise, accountability and ongoing performance oversight needed to sustain engineering quality throughout the engagement."}</T></p>
         </div>
         <div className={styles.leadScroll}>
           <ul className={styles.leadCards}>
