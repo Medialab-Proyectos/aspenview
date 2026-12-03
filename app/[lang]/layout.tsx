@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import SafariVideos from "@/components/SafariVideos";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { LANGS } from "@/lib/i18n";
 import { dictFor, langFrom, pageMeta } from "@/lib/i18n/meta";
@@ -53,6 +54,7 @@ export default async function RootLayout({
           <main>{children}</main>
           <Footer />
           <CursorGlow />
+          <SafariVideos />
         </LangProvider>
       </body>
     </html>
