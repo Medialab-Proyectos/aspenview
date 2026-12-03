@@ -358,3 +358,6 @@ svg {
 .sf-page {
   --aspen-color-ink-muted: #3b566f;
 }
+
+/* Excel #110: safety net for the Spanish site, a word longer than its box breaks instead of spilling out */
+html[lang="es"] :is(h1, h2, h3, h4, p, li, span, a, button) { overflow-wrap: break-word; }

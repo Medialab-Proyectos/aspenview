@@ -44,7 +44,7 @@ export function AeShift() {
           </article>
           <article className={`${n.meaning} ${styles.shiftCard}`}>
             <p className={n.meaningEyebrow}><T>{"AGENTIC ENGINEERING"}</T></p>
-            <div className={styles.shiftMedia} style={{ height: 81.35 }}>
+            <div className={styles.shiftMedia} style={{ height: 118.524 }} /* Excel #103: same media height as the first card */>
               <video src="/videos/ae-shift-2.webm" autoPlay muted loop playsInline preload="metadata" aria-hidden />
             </div>
             <div className={styles.shiftBody}>

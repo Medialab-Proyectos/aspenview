@@ -41,7 +41,8 @@ export function NativeMeaning() {
           {MEANING.map((m) => (
             <article key={m.title} className={`${styles.meaning} hover-blue-text`}>
               <p className={styles.meaningEyebrow}><T>{m.eyebrow}</T></p>
-              <div className={styles.meaningMedia} style={{ height: m.height }}>
+              {/* Excel #102: one media height for both cards (the taller one), so both titles start on the same line */}
+              <div className={styles.meaningMedia} style={{ height: Math.max(...MEANING.map((x) => x.height)) }}>
                 <video src={m.video} autoPlay muted loop playsInline preload="metadata" aria-hidden />
               </div>
               <div className={styles.meaningCopy}>

@@ -109,6 +109,7 @@
 }
 
 .title {
+  hyphens: auto; /* long Spanish words ("Automatización") hyphenate instead of overflowing the card (Excel #110) */
   color: var(--aspen-color-ink-strong);
   font-size: var(--text-subtitle-large);
   font-weight: 300;

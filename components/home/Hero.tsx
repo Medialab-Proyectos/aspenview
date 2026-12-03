@@ -55,8 +55,8 @@ const SLIDES: Slide[] = [
   },
 ];
 
-// Prototype: AFTER_TIMEOUT 3.5s → SMART_ANIMATE ease-out 0.5s
-const SLIDE_DELAY = 3500;
+// Prototype: AFTER_TIMEOUT 3.5s → SMART_ANIMATE ease-out 0.5s; Excel #108 asked for slightly faster rotation
+const SLIDE_DELAY = 3000;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);

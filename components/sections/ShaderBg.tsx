@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ShaderFill, type Shader } from "@figma/expressive-components";
 import {
   setup,
@@ -33,6 +34,51 @@ const shader: Shader = {
   manifest,
 };
 
+/* Static stand-in with the shader's colours (brand blue #008BC9 fading into #0C1A28). */
+const FALLBACK: React.CSSProperties = {
+  background:
+    "radial-gradient(60% 70% at 85% 15%, rgba(0,139,201,0.55) 0%, rgba(0,139,201,0) 70%)," +
+    "radial-gradient(55% 60% at 10% 90%, rgba(0,139,201,0.35) 0%, rgba(0,139,201,0) 70%), #0c1a28",
+};
+
+/* iPhone / iPad (iPadOS reports itself as a Mac with touch). Safari on iOS 26 exposes WebGPU, but the
+   animated shader exhausts the GPU memory of the tab together with the page videos and Safari keeps
+   reloading the page ("can't open the site on iPhone", Dec 2026). */
+function isIOS() {
+  const ua = navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function canRunShader() {
+  if (typeof navigator === "undefined") return false;
+  if (!("gpu" in navigator)) return false;
+  if (isIOS()) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  return true;
+}
+
 export default function ShaderBg({ className }: { className?: string }) {
-  return <ShaderFill className={className} shader={shader} />;
+  const ref = useRef<HTMLDivElement>(null);
+  const [allowed, setAllowed] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!canRunShader()) return;
+    setAllowed(true);
+    /* only keep a GPU context alive while the section is on screen, so pages with a hero and a closing
+       CTA never run two shaders at once */
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "200px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={className} style={FALLBACK}>
+      {allowed && visible && (
+        <ShaderFill shader={shader} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+      )}
+    </div>
+  );
 }

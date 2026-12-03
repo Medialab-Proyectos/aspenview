@@ -122,7 +122,7 @@
   letter-spacing: -0.4px;
 }
 
-.phaseText { color: var(--aspen-color-ink-muted); }
+.phaseText { color: #fff; } /* Excel #104: white on the dark band (the grey faded out) */
 .phaseAi { color: var(--aspen-color-brand-soft); }
 
 .timelineWrap {

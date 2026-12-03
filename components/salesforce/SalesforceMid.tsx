@@ -6,6 +6,8 @@ import { Eyebrow, MaskIcon } from "../ui";
 import styles from "./SalesforceMid.module.css";
 
 import { T } from "@/components/i18n/T";
+import Link from "@/components/i18n/LocaleLink";
+import { ROUTES } from "@/lib/routes";
 
 const ease = [0, 0, 0.58, 1] as const;
 
@@ -224,10 +226,11 @@ export function SfIndustries() {
                     </div>
                     <div className={styles.agentFoot}>
                       <img alt="" src="/assets/salesforce/agent-line.svg" className={styles.industryLine} />
-                      <a href="#use-cases" className={styles.seeMore}>
+                      {/* Excel #105: each agent opens the Salesforce form with that agent preselected */}
+                      <Link href={`${ROUTES.contact}?tab=partner&agent=${encodeURIComponent(title)}`} className={styles.seeMore}>
                         <span><T>{"See what it can do"}</T></span>
                         <MaskIcon src="/assets/salesforce/ind-arrow.svg" size={20} />
-                      </a>
+                      </Link>
                     </div>
                   </article>
                 ))}

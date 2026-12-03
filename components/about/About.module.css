@@ -861,10 +861,11 @@
   .aiFlow { flex-direction: column; gap: 24px; }
   .aiFlowItem { flex-direction: column; gap: 16px; }
   .aiChevron { transform: rotate(90deg); }
+  /* stack full width on phones (min-width: 0 alone let the two columns squeeze side by side, Excel #110) */
   .talentCopy,
   .talentCard,
   .econCopy,
-  .econCard { min-width: 0; }
+  .econCard { min-width: 0; flex: 1 1 100%; }
   .hoursRow { flex-direction: column; align-items: flex-start; }
   .hoursBar { width: 100%; }
   .hoursZones { width: 100%; margin-right: 0; }

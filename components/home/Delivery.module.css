@@ -131,7 +131,7 @@
 }
 
 .cardText {
-  color: var(--aspen-color-ink-strong);
+  color: var(--aspen-color-ink-muted); /* Excel #107: same grey-blue as the Home body copy */
   font-size: var(--text-body-variable-2);
   line-height: 1.5;
   letter-spacing: -0.4px;

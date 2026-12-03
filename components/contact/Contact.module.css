@@ -255,7 +255,12 @@
 .radio input:focus-visible + img { outline: 2px solid var(--aspen-color-brand-primary); outline-offset: 2px; border-radius: 50%; }
 
 /* conditional questions ease in when they appear */
-.reveal { animation: fieldIn 0.32s var(--ease-out) both; }
+/* "backwards", not "both": a fill that outlives the animation keeps the transform active, which traps the open
+   option list in its own stacking context under the checkboxes (Excel #106) */
+.reveal { animation: fieldIn 0.32s var(--ease-out) backwards; }
+
+/* the field whose dropdown is open sits above everything that follows it */
+.input:has([aria-expanded="true"]) { position: relative; z-index: 20; }
 
 @keyframes fieldIn {
   from { opacity: 0; transform: translateY(-6px); }

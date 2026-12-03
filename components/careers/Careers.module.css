@@ -981,3 +981,14 @@
 @media (max-width: 767px) {
   .testimonials.gap { margin-top: 32px; }
 }
+
+/* Excel #109 (Hiring process overview):
+   - no rule under the "Hiring process overview" label
+   - the divider between "What to Expect" and "Where We Hire" sits at the same distance from both blocks,
+     with a little more room than before
+   - smaller copy in the 01-04 step cards so they breathe */
+.hiringEyebrow { border-bottom: 0; }
+.hiringBlock + .hireLine + .hiringBlock { margin-top: 0; }
+.hiringCopy > .hireLine { margin-block: 12px; }
+.step .sub24 { font-size: calc(var(--text-subtitle) * 0.8); }
+.step .muted20 { font-size: var(--text-body-variable-2); line-height: 1.5; }

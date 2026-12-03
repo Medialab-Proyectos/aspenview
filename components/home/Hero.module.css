@@ -19,7 +19,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  height: 900px;
+  /* Excel #108: fill the visible screen below the nav (900px max, as in Figma), so the slide dots stay in view on
+     laptops and the copy + CTA sit at the vertical centre of the screen */
+  height: clamp(600px, calc(100svh - var(--nav-height)), 900px);
   padding: 40px 0;
 }
 
@@ -133,13 +135,13 @@
 
 @media (max-width: 1199px) {
   .inner {
-    height: 800px;
+    height: clamp(600px, calc(100svh - var(--nav-height)), 800px);
   }
 }
 
 @media (max-width: 767px) {
   .inner {
-    height: 600px;
+    height: clamp(520px, calc(100svh - var(--nav-height)), 600px);
   }
 
   .textWrap {
