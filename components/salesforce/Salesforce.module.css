@@ -683,3 +683,27 @@
   }
   .product { flex: none; }
 }
+
+/* Excel #112: the three "Why" titles fit on one line (smaller size), and the cards share their rows through subgrid
+   so titles and body texts still start on the same line if a translation wraps */
+.whyInner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 0;
+}
+.whyCard {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3; /* icon + tag | title | text */
+  row-gap: 6px;
+  min-width: 0;
+}
+.whyCard .whyCopy { display: contents; }
+.whyCard > :first-child { margin-bottom: 54px; } /* keeps the 60px gap of the design above the title */
+.whyTitle, .whyText { align-self: start; }
+.whyTitle { font-size: var(--text-subtitle); }
+
+@media (max-width: 1199px) {
+  .whyInner { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+}

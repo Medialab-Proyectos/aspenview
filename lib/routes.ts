@@ -1,5 +1,7 @@
 export type NavLink = { label: string; href: string };
-export type NavGroup = { label: string; href?: string; links?: NavLink[] };
+/* heading: a blue sub-section label inside a sidebar group (with href it is also a link, e.g. Service offerings) */
+export type SidebarLink = { label: string; href?: string; heading?: boolean };
+export type NavGroup = { label: string; href?: string; links?: SidebarLink[] };
 
 export const ROUTES = {
   home: "/",
@@ -64,9 +66,11 @@ export const STRATEGY_MENU: NavLink[] = [{ label: "Talent Enablement", href: ROU
 export const SIDEBAR_GROUPS: NavGroup[] = [
   {
     label: "Services",
+    /* Excel #113: same structure as the desktop dropdown, with "Service offerings" and "Partners" as blue sub-headings */
     links: [
-      SERVICES_MENU.offerings,
+      { ...SERVICES_MENU.offerings, heading: true },
       ...SERVICES_MENU.offeringLinks,
+      { ...SERVICES_MENU.partners, heading: true },
       ...SERVICES_MENU.partnerLinks,
     ],
   },

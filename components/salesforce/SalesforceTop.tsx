@@ -1,5 +1,4 @@
 import Logo from "../Logo";
-import CapsSync from "./CapsSync";
 import { Eyebrow, PrimaryButton } from "../ui";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Salesforce.module.css";
@@ -165,7 +164,6 @@ export function SfProducts() {
     <section className={styles.productsWrap}>
       <div className={styles.dark}>
         <div className={`wrap ${styles.section}`}>
-          <CapsSync selector="details[data-caps]" />
           <div className={styles.products}>
             {[PRODUCTS.slice(0, 2), PRODUCTS.slice(2)].map((pair, i) => (
               <div key={i} className={styles.productPair}>

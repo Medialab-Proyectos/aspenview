@@ -1,29 +1,66 @@
 /**
- * Zoho CRM Web-to-Lead form for the "Salesforce solutions" tab of the contact form.
- * Source: note/zoho-webform-salesforce.html.txt (sent by the client). Zoho asked to keep unchanged:
- * the action/method, the hidden xnQsjsdp / zc_gad / xmIwtLD / actionType / returnURL fields, Lead Status and
- * Lead Source, the empty honeypot field and the analytics script. Option values must match Zoho's text exactly.
+ * Zoho CRM Web-to-Lead forms behind the three tabs of the contact form.
+ * Sources (sent by the client): note/zoho-webform-salesforce.html.txt, zoho-webform-discuss-project.html,
+ * zoho-webform-find-talent.html. Zoho asked to keep unchanged, per form: the action/method, the hidden
+ * xnQsjsdp / zc_gad / xmIwtLD / actionType / returnURL fields (different in each form), Lead Status and Lead Source,
+ * the empty honeypot field and the analytics script. Option values must match Zoho's text exactly.
  */
-export const ZOHO_FORM_ID = "6718729000088286181";
+export const ZOHO_ACTION = "https://crm.zoho.com/crm/WebToLeadForm";
+/* anti-spam honeypot: must stay present and empty */
+export const ZOHO_HONEYPOT = "aG9uZXlwb3Q";
 
-export const ZOHO = {
-  action: "https://crm.zoho.com/crm/WebToLeadForm",
-  formId: `webform${ZOHO_FORM_ID}`,
-  formName: `WebToLeads${ZOHO_FORM_ID}`,
-  /* fixed hidden fields, sent with every lead */
-  hidden: {
-    xnQsjsdp: "70752c161b3b9df4b94e9c2c4a4c2dbdcc5de6d7e59ec2a9516c2822e635b0bb",
-    xmIwtLD: "c3482a74013811891b88729bcd6af4b28d3f3da941be6903381cf8c09f8a286ae40d623e928dc56c69bf705d23368923",
-    actionType: "TGVhZHM=",
-    returnURL: "null",
-    "Lead Status": "New Lead",
-    "Lead Source": "Web Page - Salesforce Solutions",
+export type ZohoForm = {
+  id: string;
+  hidden: Record<string, string>;
+  analyticsSrc: string;
+};
+
+const base = (xnQsjsdp: string, xmIwtLD: string, leadSource: string) => ({
+  xnQsjsdp,
+  xmIwtLD,
+  actionType: "TGVhZHM=",
+  returnURL: "null",
+  "Lead Status": "New Lead",
+  "Lead Source": leadSource,
+});
+
+/* keyed by the contact form tab */
+export const ZOHO_FORMS: Record<"project" | "talent" | "partner", ZohoForm> = {
+  project: {
+    id: "6718729000090673051",
+    hidden: base(
+      "2769fa6d519c62bc3c877c37bbacd7733877a93dab1acf5a139c6b115b724bb3",
+      "1c904d4400075ea162ace01f04566b5dcd0643d829fe8bb66a857799b52f9b88d0eb5c33aa8f74d14231a8e0932f7dba",
+      "Web Page - Discuss a Project",
+    ),
+    analyticsSrc:
+      "https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=6d57465b17b0e16f1cf99df8d9a9f87d369b8bbc8c386aaa1abd6aac16a39e9e15bfb6c0b3aee4614927c0aa369fb3b5gid326dfc6227d00a4ce6e69262a496ba5bfd0dc0252308e060edd434057ba19980gidab9c65db1ff3cc965d7ccc3fd47917447b6b222b7517ee2608be9b808b1a24d0gid1a7398d415238d0023b2265da1f74c1ffe37651f39836f66674c600ea248f983&tw=bbd5e16805f74ecc6bcfb6c30e89f1f012c48bb08374e4346a62c1ab43debf7a&version=v2",
   },
-  /* anti-spam honeypot: must stay present and empty */
-  honeypot: "aG9uZXlwb3Q",
-  analyticsSrc:
-    "https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=c688f28ab960b7515f3b16f99cd632fe877b9d8290dbe1fcefb95e2d2cc8856c118d3cd6afd0f1386e129d50c2a32b7bgid4afb41ca7f9ef9679168baf49ae5a5bd8d3318807d42c38c75b7f5e481ab2fd7gid8d685cb832e47297170cc21ecded165703533a3bbbb14ff211b7c6ea8fce78c5gid3052d7ab48612c0fdcb4901f92e42f13122793017a5c32ef54b225b897cbdbef&tw=a383a0ad0237f29fb22c5c36242e79c74f5beaae00da6ed4d62e1a764aacf7ed&version=v2",
-} as const;
+  talent: {
+    id: "6718729000090673067",
+    hidden: base(
+      "664691a3829f90ba5896caa390d999f6f9cc99066cc3ad85fcead8a160ab4b8b",
+      "da59e21f4c6e82a0010c019593835f358cfd80bf34eaecf7ac82027cc4f44b48d2727ec8569ab3820668a2122a882ab5",
+      "Web Page - Find Talent",
+    ),
+    analyticsSrc:
+      "https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=81cc4ed0304cc45e53773bec19a51be2f3e4a640eabc87f5dc96a469e04073b2ceb542b76b273bd6822a2a242652d000gid0f4e4272e71d1e844257feddd36ceefc02eae553e7c5f14315cce267cff1d2b8gid55235b2ef1482f80856cef21289e7f4d876820f110616a7824d6903878bc6db1gidadffc70a11baac1ecd803e1505b76cfd0dd6c7d60ae9426178830769e50a74f5&tw=223e90967023c6506ccc5d3ca57da2162b0976055417532eeeebcc896768d236&version=v2",
+  },
+  partner: {
+    id: "6718729000088286181",
+    hidden: base(
+      "70752c161b3b9df4b94e9c2c4a4c2dbdcc5de6d7e59ec2a9516c2822e635b0bb",
+      "c3482a74013811891b88729bcd6af4b28d3f3da941be6903381cf8c09f8a286ae40d623e928dc56c69bf705d23368923",
+      "Web Page - Salesforce Solutions",
+    ),
+    analyticsSrc:
+      "https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=c688f28ab960b7515f3b16f99cd632fe877b9d8290dbe1fcefb95e2d2cc8856c118d3cd6afd0f1386e129d50c2a32b7bgid4afb41ca7f9ef9679168baf49ae5a5bd8d3318807d42c38c75b7f5e481ab2fd7gid8d685cb832e47297170cc21ecded165703533a3bbbb14ff211b7c6ea8fce78c5gid3052d7ab48612c0fdcb4901f92e42f13122793017a5c32ef54b225b897cbdbef&tw=a383a0ad0237f29fb22c5c36242e79c74f5beaae00da6ed4d62e1a764aacf7ed&version=v2",
+  },
+};
+
+/* Discuss a project (LEADCF44) and Find talent (LEADCF45) picklists, verbatim from Zoho */
+export const PROJECT_NEEDS = ["Software Engineering", "Data Engineering BI & AI", "Agentic Process Automation", "Customer Success", "Other"] as const;
+export const TALENT_TYPES = ["Data Platforms", "Microsoft Ecosystem", "Modern Development Stacks", "Cybersecurity", "Customer Experience"] as const;
 
 /* Field names (the form's `name` attributes) */
 export const F = {
@@ -41,6 +78,8 @@ export const F = {
   goal: "LEADCF43",
   description: "Description",
   optIn: "LEADCF56",
+  projectNeed: "LEADCF44",
+  talentType: "LEADCF45",
 } as const;
 
 /* ---- Option lists: values copied verbatim from the Zoho form ---- */

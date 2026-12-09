@@ -278,9 +278,19 @@ export default function NavBar() {
                             >
                               {g.links.map((l) => (
                                 <li key={l.label}>
-                                  <Link href={l.href} className={styles.sbSubLink} onClick={() => setSidebar(false)}>
-                                    <T>{l.label}</T>
-                                  </Link>
+                                  {l.href ? (
+                                    <Link
+                                      href={l.href}
+                                      className={`${styles.sbSubLink} ${l.heading ? styles.sbSubHead : ""}`}
+                                      onClick={() => setSidebar(false)}
+                                    >
+                                      <T>{l.label}</T>
+                                    </Link>
+                                  ) : (
+                                    <span className={`${styles.sbSubLink} ${styles.sbSubHead}`}>
+                                      <T>{l.label}</T>
+                                    </span>
+                                  )}
                                 </li>
                               ))}
                             </motion.ul>

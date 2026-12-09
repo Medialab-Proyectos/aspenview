@@ -319,6 +319,14 @@
   color: var(--aspen-color-brand-primary);
 }
 
+/* Excel #113: sub-section labels (Service offerings, Partners) in brand blue, as in the desktop dropdown */
+.sbSubHead {
+  color: var(--aspen-color-brand-primary);
+  font-weight: 500;
+}
+
+li + li > .sbSubHead { margin-top: 8px; }
+
 .sbLang {
   display: flex;
   align-items: center;

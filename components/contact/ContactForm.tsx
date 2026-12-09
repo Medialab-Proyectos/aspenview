@@ -11,9 +11,12 @@ import {
   F,
   GOALS,
   NOT_SURE,
+  PROJECT_NEEDS,
   SOLUTIONS,
-  ZOHO,
-  ZOHO_FORM_ID,
+  TALENT_TYPES,
+  ZOHO_ACTION,
+  ZOHO_FORMS,
+  ZOHO_HONEYPOT,
   matchOption,
   submitToZoho,
   type Challenge,
@@ -33,7 +36,8 @@ const TABS = [
     title: "Let's Talk About Your Project",
     intro: "Tell us what you're working on and we'll connect you with the right experts.",
     question: "What are you looking to solve?",
-    options: ["Software Engineering", "Data Engineering BI & AI", "Agentic Process Automation", "Customer Success", "Other"],
+    /* values must match the Zoho CRM picklist (LEADCF44) exactly */
+    options: PROJECT_NEEDS,
   },
   {
     key: "talent",
@@ -41,7 +45,8 @@ const TABS = [
     title: "Build Your Team",
     intro: "Find the expertise and delivery capacity you need.",
     question: "What kind of support are you looking for?",
-    options: ["Data Platforms", "Microsoft Ecosystem", "Modern Development Stacks", "Cybersecurity", "Customer Experience"],
+    /* values must match the Zoho CRM picklist (LEADCF45) exactly */
+    options: TALENT_TYPES,
   },
   {
     key: "partner",
@@ -211,7 +216,7 @@ export default function ContactForm() {
   const [challenge, setChallenge] = useState<Challenge | "">("");
   const [useCase, setUseCase] = useState("");
   const [goal, setGoal] = useState("");
-  const zohoForm = useRef<HTMLFormElement>(null);
+  const zohoForms = useRef<Partial<Record<keyof typeof ZOHO_FORMS, HTMLFormElement | null>>>({});
   const zohoFrame = useRef<HTMLIFrameElement>(null);
   const t = TABS[tab];
   const countries = "countries" in t ? t.countries : null;
@@ -290,81 +295,76 @@ export default function ContactForm() {
 
     setStatus("sending");
 
-    /* Salesforce solutions -> Zoho CRM lead. Only the questions visible at submit time are sent. */
-    if (isSf && zohoForm.current && zohoFrame.current) {
-      const fields: Record<string, string> = {
-        [F.firstName]: v("firstName"),
-        [F.lastName]: v("lastName"),
-        [F.email]: v("email"),
-        [F.company]: v("company"),
-        [F.country]: country,
-        [F.solution]: topic,
-        [F.description]: v("details"),
-      };
+    /* Every tab sends a Zoho CRM lead through its own Web-to-Lead form. Only the questions visible at submit time
+       are sent (the Salesforce tab has conditional follow-ups). */
+    const zohoForm = zohoForms.current[t.key];
+    if (!zohoForm || !zohoFrame.current) {
+      setStatus("error");
+      return;
+    }
+    const fields: Record<string, string> = {
+      [F.firstName]: v("firstName"),
+      [F.lastName]: v("lastName"),
+      [F.email]: v("email"),
+      [F.company]: v("company"),
+      [F.description]: v("details"),
+    };
+    if (t.key === "project") fields[F.projectNeed] = topic;
+    if (t.key === "talent") fields[F.talentType] = topic;
+    if (isSf) {
+      fields[F.country] = country;
+      fields[F.solution] = topic;
       if (showApproach) fields[F.approach] = approach;
       if (showAgent && agent) fields[F.agent] = agent;
       if (showAgentOther && v("agentOther")) fields[F.agentOther] = v("agentOther");
       if (showChallenge && challenge) fields[F.challenge] = challenge;
       if (showChallenge && useCase) fields[F.useCase] = useCase;
       if (showGoal && goal) fields[F.goal] = goal;
-      if (updates) fields[F.optIn] = "on";
-      try {
-        await submitToZoho(zohoForm.current, zohoFrame.current, fields);
-        setStatus("sent");
-      } catch {
-        setStatus("error");
-      }
-      return;
     }
-
+    if (updates) fields[F.optIn] = "on";
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          inquiry: t.label,
-          firstName: v("firstName"),
-          lastName: v("lastName"),
-          email: v("email"),
-          company: v("company"),
-          country: countries ? country : undefined,
-          topic,
-          details: v("details"),
-          updates,
-          consent,
-        }),
-      });
-      setStatus(res.ok ? "sent" : "error");
+      await submitToZoho(zohoForm, zohoFrame.current, fields);
+      setStatus("sent");
     } catch {
       setStatus("error");
     }
   };
 
-  /* Hidden Zoho form + target iframe + Zoho web-form analytics, kept in the page as Zoho requires */
+  /* The three hidden Zoho forms (one per tab) + target iframe + Zoho web-form analytics, kept in the page as Zoho
+     requires. The analytics scripts find their form by its name (WebToLeads<id>). */
   const zoho = (
     <>
-      <form
-        ref={zohoForm}
-        id={ZOHO.formId}
-        name={ZOHO.formName}
-        action={ZOHO.action}
-        method="POST"
-        acceptCharset="UTF-8"
-        target="zoho-lead-frame"
-        hidden
-        aria-hidden
-      >
-        {Object.entries(ZOHO.hidden).map(([k, val]) => (
-          <input key={k} type="hidden" name={k} value={val} readOnly />
-        ))}
-        <input type="hidden" name="zc_gad" id="zc_gad" defaultValue="" />
-        <input type="text" name={ZOHO.honeypot} defaultValue="" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
-      </form>
+      {(Object.entries(ZOHO_FORMS) as [keyof typeof ZOHO_FORMS, (typeof ZOHO_FORMS)[keyof typeof ZOHO_FORMS]][]).map(([key, zf], i) => (
+        <form
+          key={key}
+          ref={(el) => {
+            zohoForms.current[key] = el;
+          }}
+          id={`webform${zf.id}`}
+          name={`WebToLeads${zf.id}`}
+          action={ZOHO_ACTION}
+          method="POST"
+          acceptCharset="UTF-8"
+          target="zoho-lead-frame"
+          hidden
+          aria-hidden
+        >
+          {Object.entries(zf.hidden).map(([k, val]) => (
+            <input key={k} type="hidden" name={k} value={val} readOnly />
+          ))}
+          <input type="hidden" name="zc_gad" id={i === 0 ? "zc_gad" : undefined} defaultValue="" />
+          <input type="text" name={ZOHO_HONEYPOT} defaultValue="" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
+        </form>
+      ))}
       <iframe ref={zohoFrame} name="zoho-lead-frame" title="Zoho" hidden tabIndex={-1} aria-hidden />
       <Script id="zoho-wf-flags" strategy="afterInteractive">
-        {`window._wFa_ajax_will_be_replaced=false;window._wfa_fstprtcken=window._wfa_fstprtcken||{};window._wfa_fstprtcken[${ZOHO_FORM_ID}]=true;`}
+        {`window._wFa_ajax_will_be_replaced=false;window._wfa_fstprtcken=window._wfa_fstprtcken||{};${Object.values(ZOHO_FORMS)
+          .map((zf) => `window._wfa_fstprtcken[${zf.id}]=true;`)
+          .join("")}`}
       </Script>
-      <Script id="wf_anal" src={ZOHO.analyticsSrc} strategy="afterInteractive" />
+      {Object.values(ZOHO_FORMS).map((zf, i) => (
+        <Script key={zf.id} id={i === 0 ? "wf_anal" : `wf_anal_${zf.id}`} src={zf.analyticsSrc} strategy="afterInteractive" />
+      ))}
     </>
   );
 

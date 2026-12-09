@@ -267,3 +267,7 @@
   .roadHeadline { text-align: left; }
   .roadMeta:last-child { text-align: left; }
 }
+
+/* Excel #103: the body fills the card so the PLAN → SHIP / DEVELOPER ⇄ ASSISTANT rows sit on the same bottom line */
+.shiftBody { flex: 1 1 auto; width: 100%; }
+.shiftBody .flow { margin-top: auto; }

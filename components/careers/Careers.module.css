@@ -992,3 +992,6 @@
 .hiringCopy > .hireLine { margin-block: 12px; }
 .step .sub24 { font-size: calc(var(--text-subtitle) * 0.8); }
 .step .muted20 { font-size: var(--text-body-variable-2); line-height: 1.5; }
+
+/* Excel #110: the step column grows with its copy (the fixed 558px cut card 04 off in Spanish) */
+.steps { height: auto; min-height: 558px; }

@@ -321,3 +321,7 @@
   .whyCard { height: auto; }
   .whyCardMedia { flex: none; height: 230px; }
 }
+
+/* Excel #102/#103: top-aligned content, so the titles and the body texts of both cards start on the same lines
+   whatever the length of each paragraph (space-between pushed the shorter paragraph's title down) */
+.meaning.meaning { justify-content: flex-start; }
