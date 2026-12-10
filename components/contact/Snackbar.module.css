@@ -1,0 +1,75 @@
+/* UI Kit Snackbar (2636:49463): 598 x 90, 8px radius, 1px status border over a 12% status tint, 18/24 padding */
+.host {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 60;
+  width: min(598px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.snack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 18px 24px;
+  border: 1px solid;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(12, 26, 40, 0.16);
+  pointer-events: auto;
+}
+
+/* status tint over white, as in Figma (two fills) */
+.success {
+  border-color: #12b76a;
+  background: linear-gradient(rgba(71, 213, 166, 0.12), rgba(71, 213, 166, 0.12)), #fff;
+}
+
+.error {
+  border-color: #f04438;
+  background: linear-gradient(rgba(217, 74, 74, 0.12), rgba(217, 74, 74, 0.12)), #fff;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.body > img { flex-shrink: 0; }
+
+.copy { min-width: 0; }
+
+.title {
+  color: var(--aspen-color-ink-strong);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text {
+  color: var(--aspen-color-ink-strong);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.close {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.close:hover { opacity: 0.6; }
+
+@media (max-width: 767px) {
+  .host { bottom: 16px; }
+  .snack { padding: 14px 16px; }
+  .title { font-size: 18px; }
+  .text { font-size: 14px; }
+}

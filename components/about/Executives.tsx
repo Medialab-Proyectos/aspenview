@@ -64,7 +64,7 @@ const LEADERS: Leader[] = [
   },
   {
     name: "Matthijs Baaten",
-    role: "Country President, Colombia",
+    role: "Regional President, North LatAm",
     img: "leader-matthijs.jpg",
     linkedin: "https://co.linkedin.com/in/matthijsbaaten",
     bio: [
@@ -74,7 +74,7 @@ const LEADERS: Leader[] = [
   },
   {
     name: "Joe Kishkill",
-    role: "Country President, Argentina",
+    role: "Regional President, South LatAm",
     img: "leader-joe.jpg",
     linkedin: "https://ar.linkedin.com/in/joe-kishkill-9829aa7",
     bio: [

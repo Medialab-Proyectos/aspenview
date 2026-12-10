@@ -1,4 +1,5 @@
 import Logo from "../Logo";
+import ProductRowSync from "./ProductRowSync";
 import { Eyebrow, PrimaryButton } from "../ui";
 import { ROUTES } from "@/lib/routes";
 import styles from "./Salesforce.module.css";
@@ -164,18 +165,19 @@ export function SfProducts() {
     <section className={styles.productsWrap}>
       <div className={styles.dark}>
         <div className={`wrap ${styles.section}`}>
+          <ProductRowSync selector="article[data-product]" />
           <div className={styles.products}>
             {[PRODUCTS.slice(0, 2), PRODUCTS.slice(2)].map((pair, i) => (
               <div key={i} className={styles.productPair}>
                 {pair.map((p) => (
-                  <article key={p.cta} className={styles.product}>
+                  <article key={p.cta} className={styles.product} data-product>
                     <div className={styles.productMain}>
                       <div className={styles.productHead}>
-                        <T>{p.logo}</T>
+                        <div data-sync="logo" className={styles.productLogo}><T>{p.logo}</T></div>
                         <div className={styles.productCopy}>
-                          <h3 className={styles.productTitle}><T>{p.title}</T></h3>
+                          <h3 className={styles.productTitle} data-sync="title"><T>{p.title}</T></h3>
                           <img alt="" src="/assets/salesforce/card-line.svg" className={styles.productLine} />
-                          <p className={styles.productText}><T>{p.text}</T></p>
+                          <p className={styles.productText} data-sync="text"><T>{p.text}</T></p>
                         </div>
                       </div>
                       {/* Excel 53: capabilities open on demand instead of all being shown at once */}

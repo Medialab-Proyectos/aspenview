@@ -285,7 +285,8 @@
 
 /* Figma 2793:35844 crop: top of the frame at 8.9% of the photo → (8.9 / 33.3) */
 /* Excel W/C 23 Nov: a little headroom above Doug Foley (the top of his head touched the circle) */
-.advisorBottom { object-position: 50% 12%; }
+/* Dec 10: the photo file was stretched vertically (a 4:5 portrait saved as 2:3); it is now back to 4:5 (683 x 854) */
+.advisorBottom { object-position: 50% 10%; }
 
 .advisorName {
   color: var(--aspen-color-ink-strong);

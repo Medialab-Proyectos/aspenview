@@ -633,14 +633,14 @@
   }
 }
 
-/* Excel W/C 23 Nov #95 + #68: the four platform cards share their rows through subgrid (logo, title, divider,
-   copy, Capabilities, divider, button), so they have the same height and every row starts at the same line in
-   EN and ES. Spacing tightened so the section takes less room. */
+/* Platform cards (Excel #95/#68, then Dec 10): each card has its own height, so opening Capabilities on one card
+   grows only that card (and the section) while the others keep their closed size. Titles and texts still start on
+   the same lines: ProductRowSync gives them the same min-height across the cards of a row. */
 .products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 0 16px;
+  align-items: start;
+  gap: 16px;
 }
 
 .productPair,
@@ -650,19 +650,14 @@
 .productFoot { display: contents; }
 
 .product {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 7;
-  row-gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   min-width: 0;
   padding: var(--card-s-x) var(--card-s-x) var(--card-m-y);
 }
 
 .product > * { min-width: 0; }
-.productTitle { align-self: start; }
-.productText { align-self: start; }
-.productCaps { align-self: start; }
-.productBtn { align-self: end; }
 
 .productCapsTitle { padding-block: 4px; }
 .productCaps .capList { margin-top: 12px; }
@@ -670,18 +665,16 @@
 .capList li { line-height: 1.4; }
 
 @media (max-width: 1199px) {
-  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
   .products {
-    grid-template-columns: none;
-    grid-template-rows: repeat(7, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: 315px;
-    gap: 0 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
   }
-  .product { flex: none; }
+  .product { flex: 0 0 315px; }
 }
 
 /* Excel #112: the three "Why" titles fit on one line (smaller size), and the cards share their rows through subgrid
@@ -707,3 +700,5 @@
 @media (max-width: 1199px) {
   .whyInner { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
+
+.productLogo { display: flex; align-items: center; }

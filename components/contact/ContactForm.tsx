@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import Script from "next/script";
 import Link from "@/components/i18n/LocaleLink";
 import { ROUTES } from "@/lib/routes";
@@ -22,6 +22,7 @@ import {
   type Challenge,
 } from "@/lib/zoho";
 import styles from "./Contact.module.css";
+import Snackbar, { type SnackState } from "./Snackbar";
 
 import { T } from "@/components/i18n/T";
 import { useT } from "@/components/i18n/LangProvider";
@@ -209,7 +210,10 @@ export default function ContactForm() {
   const [updates, setUpdates] = useState(false);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
+  /* UI Kit Snackbar shown after sending (Default = sent, Error = failed) */
+  const [snack, setSnack] = useState<SnackState>(null);
+  const closeSnack = useCallback(() => setSnack(null), []);
   /* Salesforce solutions tab: follow-up questions shown depending on the answers (Zoho LEADCF39..43) */
   const [approach, setApproach] = useState<Approach>("Specific Agent");
   const [agent, setAgent] = useState("");
@@ -280,7 +284,8 @@ export default function ContactForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const fd = new FormData(formEl);
     const v = (k: string) => String(fd.get(k) ?? "").trim();
     const next: Errors = {};
     if (!v("firstName")) next.firstName = "Please enter your first name.";
@@ -294,14 +299,16 @@ export default function ContactForm() {
     if (Object.keys(next).length) return;
 
     setStatus("sending");
+    setSnack(null);
+    const failed = () => {
+      setStatus("idle");
+      setSnack({ kind: "error", title: "Message Not Sent", text: "Something went wrong sending your message. Please try again in a moment." });
+    };
 
     /* Every tab sends a Zoho CRM lead through its own Web-to-Lead form. Only the questions visible at submit time
        are sent (the Salesforce tab has conditional follow-ups). */
     const zohoForm = zohoForms.current[t.key];
-    if (!zohoForm || !zohoFrame.current) {
-      setStatus("error");
-      return;
-    }
+    if (!zohoForm || !zohoFrame.current) return failed();
     const fields: Record<string, string> = {
       [F.firstName]: v("firstName"),
       [F.lastName]: v("lastName"),
@@ -324,9 +331,17 @@ export default function ContactForm() {
     if (updates) fields[F.optIn] = "on";
     try {
       await submitToZoho(zohoForm, zohoFrame.current, fields);
-      setStatus("sent");
+      /* the form stays on screen, cleared, and the success snackbar confirms the message */
+      formEl.reset();
+      setTopic("");
+      setCountry("");
+      setUpdates(false);
+      setConsent(false);
+      resetSf();
+      setStatus("idle");
+      setSnack({ kind: "success", title: "Thank You!", text: "Message sent successfully. Our team will contact you soon." });
     } catch {
-      setStatus("error");
+      failed();
     }
   };
 
@@ -368,23 +383,10 @@ export default function ContactForm() {
     </>
   );
 
-  if (status === "sent") {
-    return (
-      <>
-      {zoho}
-      <div className={styles.card}>
-        <div className={styles.sent} role="status">
-          <h2 className={styles.formTitle}><T>{"Thank You!"}</T></h2>
-          <p className={styles.formIntro}><T>{"We received your message and will get back to you shortly."}</T></p>
-        </div>
-      </div>
-      </>
-    );
-  }
-
   return (
     <>
     {zoho}
+    <Snackbar state={snack} onClose={closeSnack} />
     <form className={styles.card} onSubmit={onSubmit} noValidate style={reserve ? { marginBottom: reserve } : undefined}>
       <div className={styles.cardHead}>
         <p className={styles.cardEyebrow}><T>{"How can we help you?"}</T></p>
@@ -538,9 +540,6 @@ export default function ContactForm() {
           ><T>{"By submitting, you acknowledge AspenView's "}</T><Link href={ROUTES.privacy}><T>{"Privacy Policy"}</T></Link><T>{" and the processing of your information to respond to your inquiry. *"}</T></Check>
           {errors.consent && <p className={styles.error}><T>{errors.consent}</T></p>}
         </div>
-        {status === "error" && (
-          <p className={styles.error} role="alert"><T>{"Something went wrong sending your message. Please try again in a moment."}</T></p>
-        )}
         <button type="submit" className={styles.submit} disabled={status === "sending"}>
           <span><T>{status === "sending" ? "Sending…" : "Let’s connect"}</T></span>
           <img alt="" src="/assets/icons/arrow-right-light.svg" width={24} height={24} />
