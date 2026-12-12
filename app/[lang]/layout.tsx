@@ -4,6 +4,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
 import SafariVideos from "@/components/SafariVideos";
+import Analytics from "@/components/Analytics";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { LANGS } from "@/lib/i18n";
 import { dictFor, langFrom, pageMeta } from "@/lib/i18n/meta";
@@ -56,6 +57,7 @@ export default async function RootLayout({
           <CursorGlow />
           <SafariVideos />
         </LangProvider>
+        <Analytics />
       </body>
     </html>
   );

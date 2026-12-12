@@ -23,6 +23,7 @@ import {
 } from "@/lib/zoho";
 import styles from "./Contact.module.css";
 import Snackbar, { type SnackState } from "./Snackbar";
+import { trackEvent } from "@/lib/analytics";
 
 import { T } from "@/components/i18n/T";
 import { useT } from "@/components/i18n/LangProvider";
@@ -302,7 +303,7 @@ export default function ContactForm() {
     setSnack(null);
     const failed = () => {
       setStatus("idle");
-      setSnack({ kind: "error", title: "Message Not Sent", text: "Something went wrong sending your message. Please try again in a moment." });
+      setSnack({ kind: "error", title: "Message Not Sent", text: ["Something went wrong sending your message. Please try again in a moment."] });
     };
 
     /* Every tab sends a Zoho CRM lead through its own Web-to-Lead form. Only the questions visible at submit time
@@ -339,7 +340,17 @@ export default function ContactForm() {
       setConsent(false);
       resetSf();
       setStatus("idle");
-      setSnack({ kind: "success", title: "Thank You!", text: "Message sent successfully. Our team will contact you soon." });
+      /* copy sent by the client, Dec 2026 */
+      setSnack({
+        kind: "success",
+        title: "Thank You for Connecting With AspenView!",
+        text: [
+          "We've received your inquiry, and one of our experts will be in touch shortly to discuss your business needs and explore how we can help.",
+          "We look forward to the conversation.",
+        ],
+      });
+      /* GA4: one generate_lead per form sent. form_name tells the three forms apart; no personal data is included. */
+      trackEvent("generate_lead", { form_name: t.label, lead_source: ZOHO_FORMS[t.key].hidden["Lead Source"], lead_topic: topic });
     } catch {
       failed();
     }
